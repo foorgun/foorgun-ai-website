@@ -76,22 +76,6 @@
 .v3 .services-title { margin: 64px 0 32px; scroll-margin-top: 90px; }
 
 /* workflow — the signature */
-.v3 .flow { position: relative; margin-top: 72px; }
-.v3 .flow svg.wire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.v3 .flow svg.wire path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 6; }
-.v3 .flow svg.wire circle { fill: var(--signal); stroke: var(--paper); stroke-width: 3; }
-.v3 .nodes { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 56px; }
-.v3 .node { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 24px; background: var(--surface); border: 2px solid var(--ink); border-radius: 14px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
-.v3 .node:nth-child(even) { margin-top: 56px; }
-.v3 .node:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--signal); }
-.v3 .node .port { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); transform: translateY(-50%); }
-.v3 .node .port.in { left: -8px; }
-.v3 .node .port.out { right: -8px; }
-.v3 .node:first-child .port.in, .v3 .node:last-child .port.out { display: none; }
-.v3 .node .who { font-size: .85rem; color: var(--muted); }
-.v3 .node h3 { font-size: 1.25rem; }
-.v3 .node p { font-size: .95rem; color: var(--muted); line-height: 1.5; }
-.v3 .node .more { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: .95rem; color: var(--signal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* split blocks */
 .v3 .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
@@ -206,22 +190,8 @@
 .v3 footer a:hover { color: var(--ink); }
 .v3 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 
-/* motion: ein Signal läuft die Leitung entlang */
-@media (prefers-reduced-motion: no-preference) {
-  .v3 .flow circle.pulse { offset-path: var(--wire); animation: v3-travel 5.5s cubic-bezier(.6, 0, .4, 1) .4s infinite; }
-}
-@keyframes v3-travel {
-  0% { offset-distance: 0%; opacity: 0; }
-  8% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
-}
-
 /* responsive */
 @media (max-width: 960px) {
-  .v3 .nodes { grid-template-columns: 1fr 1fr; gap: 28px; }
-  .v3 .node:nth-child(even) { margin-top: 0; }
-  .v3 .flow svg.wire, .v3 .node .port { display: none; }
   .v3 .split, .v3 .package, .v3 .hero-grid { grid-template-columns: 1fr; }
   .v3 .portrait { max-width: 280px; }
   .v3 .split { gap: 36px; }
@@ -235,7 +205,7 @@
   .v3 .nav.open { display: flex; }
   .v3 section { padding: 64px 0; }
   .v3 .hero { padding: 56px 0 48px; }
-  .v3 .nodes, .v3 .steps, .v3 .steps.three, .v3 .usecases { grid-template-columns: 1fr; }
+  .v3 .steps, .v3 .steps.three, .v3 .usecases { grid-template-columns: 1fr; }
   .v3 .facts div { grid-template-columns: 1fr; gap: 4px; }
   .v3 .package .incl, .v3 .package .price { padding: 26px; }
 }
@@ -603,13 +573,6 @@ body.v3-body { overflow-x: clip; }
 .v3 a.cert:hover { transform: translate(-3px, -3px); }
 .v3 .cert-verify { margin-top: 6px; font-size: .9rem; font-weight: 600; color: var(--signal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
-/* Startseiten-Hero: Outcomes statt Porträt */
-.v3 .outcomes { list-style: none; padding: 0; margin: 24px 0 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; max-width: 880px; }
-.v3 .outcomes li { position: relative; padding-left: 32px; font-size: 1.05rem; line-height: 1.45; }
-.v3 .outcomes li::before { content: "✓"; position: absolute; left: 0; top: .1em; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--signal); color: #fff; font-size: .7rem; }
-@media (max-width: 760px) {
-  .v3 .outcomes { grid-template-columns: 1fr; }
-}
 
 /* Startseiten-Hero: Text links, animierte Beispiel-Karte rechts */
 .v3 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
