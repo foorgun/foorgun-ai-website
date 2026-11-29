@@ -3,6 +3,7 @@ title: "Fallstudie: Wie eine Influencer-Agentur über 50.000 Bewerbungen in vier
 description: Eine internationale Influencer-Agentur hat Creator-Bewerbungen, Kampagnen-Setup, Versand und Post-Tracking von Hand gesteuert. Was wir automatisiert haben, was bewusst beim Team bleibt und was das gebracht hat.
 slug: fallstudie-influencer-agentur
 date: 2026-11-20
+updated: 2026-11-29
 cluster: automation
 ---
 
@@ -24,8 +25,6 @@ Das Problem war nicht ein einzelner Schritt. Es war die Summe aus vielen kleinen
 ## Das Vorgehen
 
 **Zuerst verstehen.** Am Anfang stand ein Treffen vor Ort mit der Geschäftsführung. Wir sind den kompletten Ablauf durchgegangen: wer was macht, wo Daten liegen, wo es hakt. Daraus ist ein Prozessbild entstanden, auf das sich alle einigen konnten.
-
-**Dann bewusst nicht alles auf einmal.** Ich habe drei Ausbaustufen vorgeschlagen: nur Datenbasis und Anbindungen, eine teilautomatisierte Lösung oder eine Vollautomatisierung inklusive automatischer Vorauswahl. In einem Scope-Workshop haben wir uns für die mittlere Stufe entschieden. Sie bringt den größten Teil der Entlastung, ohne dass die Agentur gleich die Kontrolle über die Auswahl abgibt.
 
 **Dann bauen, in kurzen Schritten.** Erst die zentrale Datenbank, dann ein Ablauf nach dem anderen, jeweils mit dem Team getestet, bevor der nächste kam.
 
@@ -61,13 +60,13 @@ Zusätzlich gibt es eine Oberfläche, in der das Team sichtet und den Stand sieh
 - rund **1.700 veröffentlichte Beiträge** automatisch erkannt und nachverfolgt
 - etwa **ein Viertel der Bewerbenden** passte zu mindestens einer laufenden Kampagne. Die übrigen drei Viertel muss das Team nicht mehr einzeln durchgehen, um das herauszufinden.
 
-Was als Automatisierungsprojekt angefangen hat, ist heute ein fester Teil des Tagesgeschäfts. Nach dem Start ging das Projekt in einen Monatsretainer über: Überwachung, Fehlerbehebung und kleine Verbesserungen, damit der Betrieb stabil läuft.
+Was als Automatisierungsprojekt angefangen hat, ist heute ein fester Teil des Tagesgeschäfts.
 
 ## Was andere Agenturen daraus mitnehmen können
 
 1. **Nicht beim Tool anfangen, sondern beim Ablauf.** Erst als der ganze Weg von der Bewerbung bis zum Beitrag auf einem Blatt stand, war klar, wo die Zeit wirklich verloren geht.
 2. **Die Entscheidung beim Team lassen, die Fleißarbeit nicht.** Automatisiert wurde alles rund um die Auswahl, nicht die Auswahl selbst.
-3. **Mit der mittleren Stufe starten.** Der größte Teil der Entlastung kam aus den einfachen Abläufen. Eine automatische Vorauswahl kann man später ergänzen, wenn die Datenbasis sauber ist.
+3. **Mit den einfachen Abläufen starten.** Von dort kam der größte Teil der Entlastung. Eine automatische Vorauswahl kann man später ergänzen, wenn die Datenbasis sauber ist.
 4. **Von Anfang an messen.** Wenn jeder Ablauf protokolliert wird, siehst du jederzeit, was das System leistet und wo es hakt.
 
 Welche Abläufe sich in Agenturen typischerweise zuerst lohnen, zeigt [7 Prozesse, die jede Marketingagentur automatisieren sollte](/de/blog/sieben-prozesse-agentur-automatisieren). Wie ein ähnlicher Ablauf beim Start neuer Kunden aussieht, beschreibt [Kunden-Onboarding automatisieren](/de/blog/kunden-onboarding-automatisieren), und mit welchen Kosten du rechnen solltest, [Was kostet eine individuelle Automatisierung?](/de/blog/was-kostet-automatisierung-kleine-unternehmen)

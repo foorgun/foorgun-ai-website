@@ -3,6 +3,7 @@ title: "Case study: how an influencer agency processes 50,000+ applications in f
 description: An international influencer agency ran creator applications, campaign setup, shipping and post tracking by hand. What we automated, what deliberately stays with the team, and what it achieved.
 slug: case-study-influencer-agency
 date: 2026-11-20
+updated: 2026-11-29
 cluster: automation
 ---
 
@@ -24,8 +25,6 @@ The problem wasn't one single step. It was the sum of many small handovers where
 ## The approach
 
 **Understand first.** It started with an on-site meeting with the management. We walked through the entire process: who does what, where the data lives, where things get stuck. The result was a process map everyone could agree on.
-
-**Then deliberately not everything at once.** I proposed three levels: data foundation and integrations only, a semi-automated solution, or full automation including automatic shortlisting. In a scoping workshop we chose the middle level. It delivers most of the relief without the agency handing over control of the selection right away.
 
 **Then build, in short steps.** First the central database, then one workflow after another, each tested with the team before the next one started.
 
@@ -61,13 +60,13 @@ On top of that there's an interface where the team reviews applications and sees
 - around **1,700 published posts** detected and tracked automatically
 - roughly **a quarter of applicants** fit at least one active campaign. The team no longer has to go through the other three quarters one by one to find that out.
 
-What started as an automation project is now a fixed part of daily operations. After launch, the project moved into a monthly retainer: monitoring, bug fixes and small improvements to keep operations stable.
+What started as an automation project is now a fixed part of daily operations.
 
 ## What other agencies can take from this
 
 1. **Start with the process, not the tool.** Only once the whole path from application to post was on one page was it clear where time was really being lost.
 2. **Keep the decision with the team, not the busywork.** Everything around the selection was automated, not the selection itself.
-3. **Start at the middle level.** Most of the relief came from the simple workflows. Automatic shortlisting can be added later, once the data is clean.
+3. **Start with the simple workflows.** That is where most of the relief came from. Automatic shortlisting can be added later, once the data is clean.
 4. **Measure from day one.** When every workflow is logged, you can see at any time what the system delivers and where it gets stuck.
 
 Which workflows usually pay off first in agencies is covered in [7 processes every marketing agency should automate](/blog/seven-agency-processes-to-automate). What a similar flow looks like when new clients start is described in [Automating client onboarding](/blog/client-onboarding-automation), and what it costs in [What does custom automation cost a small business?](/blog/automation-cost-small-business)
