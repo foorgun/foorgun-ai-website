@@ -311,18 +311,21 @@ export const translations: Record<Lang, Translations> = {
             },
           ],
         },
+        // RECHTLICH PRÜFEN (Abschnitt 6, EN): Webanalyse mit Umami Cloud – vor Livegang gegenlesen.
         {
-          title: "6. Web Analytics with Vercel Web Analytics",
+          title: "6. Web Analytics with Umami",
           blocks: [
             {
               paragraphs: [
-                "This website uses Vercel Web Analytics, a web analytics service provided by Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. It helps us understand how visitors use our website so we can improve its content and usability.",
-                "Vercel Web Analytics does not use cookies and does not store any information on your device. Visitors are not identified across websites or over longer periods. Instead, a hash is generated from the incoming request that is only valid for one day and is then automatically discarded.",
-                "The following data is collected: the page visited, the referring website (referrer), the time of access, and general information about your device such as browser, operating system, device type, and country (derived from the IP address). The IP address itself is not stored. The data is only evaluated in aggregated form.",
-                "Processing is based on our legitimate interest in the statistical analysis of user behavior in order to optimize our website (Art. 6(1)(f) GDPR).",
-                "Vercel may process data in the USA. Vercel is certified under the EU-U.S. Data Privacy Framework (DPF). Further information on data protection at Vercel is available at:",
+                "This website uses Umami Cloud, a web analytics service provided by Umami Software, Inc. It helps us understand how visitors use our website (for example, which pages are viewed and how visitors find us) so we can improve its content and usability.",
+                "Umami does not use cookies and does not store any identifiers on your device. Visitors are not tracked across websites. To group page views into visits, a pseudonymous identifier is calculated from the IP address, the browser identifier (user agent) and a random value that changes regularly. The IP address is only processed briefly for this purpose and is not stored in the analytics data.",
+                "The following data is collected: the page visited (including campaign parameters in the URL, such as utm_source), the referring website (referrer), the time of access, general information about your device (browser, operating system, device type, screen size, browser language) and the country or region, derived from the IP address. We also record certain interactions on the website, such as clicks on appointment booking buttons or contact links, starting and completing the AI check, and switching the language. No form entries, names or contact details are transmitted. The data is only evaluated in aggregated form.",
+                "Processing is based on our legitimate interest in the statistical analysis of how our website is used in order to improve it (Art. 6(1)(f) GDPR).",
+                "The analytics data is stored in Umami’s EU data region and deleted after six months at the latest. Umami may process data outside the EU for delivery (CDN), security and support.",
+                "You can object to this processing by enabling the “Do Not Track” setting in your browser; our website respects it. You can also block the script with a content blocker.",
+                "Further information on data protection at Umami is available at:",
               ],
-              link: { label: "https://vercel.com/docs/analytics/privacy-policy", href: "https://vercel.com/docs/analytics/privacy-policy" },
+              link: { label: "https://umami.is/privacy", href: "https://umami.is/privacy" },
             },
           ],
         },
@@ -614,18 +617,21 @@ export const translations: Record<Lang, Translations> = {
             },
           ],
         },
+        // RECHTLICH PRÜFEN (Abschnitt 6, DE): Webanalyse mit Umami Cloud – vor Livegang gegenlesen.
         {
-          title: "6. Webanalyse mit Vercel Web Analytics",
+          title: "6. Webanalyse mit Umami",
           blocks: [
             {
               paragraphs: [
-                "Diese Website nutzt Vercel Web Analytics, einen Webanalysedienst der Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Damit können wir nachvollziehen, wie Besucher unsere Website nutzen, und Inhalte sowie Bedienbarkeit verbessern.",
-                "Vercel Web Analytics verwendet keine Cookies und speichert keine Informationen auf Ihrem Endgerät. Besucher werden weder websiteübergreifend noch über längere Zeiträume wiedererkannt. Stattdessen wird aus der eingehenden Anfrage ein Hash erzeugt, der nur einen Tag gültig ist und danach automatisch verworfen wird.",
-                "Erfasst werden: die aufgerufene Seite, die verweisende Website (Referrer), der Zeitpunkt des Aufrufs sowie allgemeine Angaben zu Ihrem Endgerät wie Browser, Betriebssystem, Gerätetyp und Land (abgeleitet aus der IP-Adresse). Die IP-Adresse selbst wird nicht gespeichert. Die Daten werden ausschließlich in aggregierter Form ausgewertet.",
-                "Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an der statistischen Analyse des Nutzerverhaltens zur Optimierung unserer Website (Art. 6 Abs. 1 lit. f DSGVO).",
-                "Vercel kann Daten in den USA verarbeiten. Vercel ist unter dem EU-U.S. Data Privacy Framework (DPF) zertifiziert. Weitere Informationen zum Datenschutz bei Vercel finden Sie unter:",
+                "Diese Website nutzt Umami Cloud, einen Webanalysedienst der Umami Software, Inc. Damit können wir nachvollziehen, wie Besucher unsere Website nutzen (z. B. welche Seiten aufgerufen werden und über welche Wege Besucher zu uns finden), und Inhalte sowie Bedienbarkeit verbessern.",
+                "Umami verwendet keine Cookies und speichert keine Kennungen auf Ihrem Endgerät. Besucher werden nicht websiteübergreifend verfolgt. Um Seitenaufrufe zu Besuchen zusammenzufassen, wird aus IP-Adresse, Browser-Kennung (User-Agent) und einem regelmäßig wechselnden Zufallswert eine pseudonyme Kennung berechnet. Die IP-Adresse wird dafür nur kurzzeitig verarbeitet und nicht in den Statistikdaten gespeichert.",
+                "Erfasst werden: die aufgerufene Seite (einschließlich Kampagnenparametern in der URL, z. B. utm_source), die verweisende Website (Referrer), der Zeitpunkt des Aufrufs, allgemeine Angaben zu Ihrem Endgerät (Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Browsersprache) sowie Land bzw. Region, abgeleitet aus der IP-Adresse. Außerdem erfassen wir bestimmte Interaktionen auf der Website, etwa Klicks auf Buttons zur Terminbuchung oder auf Kontaktlinks, Start und Abschluss des KI-Checks sowie Sprachwechsel. Dabei werden keine Formulareingaben, Namen oder Kontaktdaten übermittelt. Die Daten werden ausschließlich in zusammengefasster (aggregierter) Form ausgewertet.",
+                "Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an der statistischen Analyse der Websitenutzung zur Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO).",
+                "Die Statistikdaten werden in der EU-Datenregion von Umami gespeichert und spätestens nach sechs Monaten gelöscht. Für Auslieferung (CDN), Sicherheit und Support kann Umami Daten auch außerhalb der EU verarbeiten.",
+                "Sie können der Verarbeitung widersprechen, indem Sie in Ihrem Browser die Einstellung „Do Not Track“ aktivieren; unsere Website beachtet diese. Außerdem können Sie das Skript mit einem Content-Blocker unterbinden.",
+                "Weitere Informationen zum Datenschutz bei Umami finden Sie unter:",
               ],
-              link: { label: "https://vercel.com/docs/analytics/privacy-policy", href: "https://vercel.com/docs/analytics/privacy-policy" },
+              link: { label: "https://umami.is/privacy", href: "https://umami.is/privacy" },
             },
           ],
         },

@@ -16,7 +16,7 @@ Direkt, ehrlich, konkret, kein Buzzword-Bingo, keine Rechtsberatung-Formulierung
 Kein Roboyo / UiPath / Arbeitgebernamen in der Außendarstellung (bewusst entfernt). BAZZAAL darf genannt werden (Logo in "Trusted by teams", Testimonial Daniela Dávila, COO BAZZAAL), aber keine Details zur Arbeit dort (kein "n8n-Stack, 25+ Workflows, 15 Kunden" o. Ä.). Retainer beendet Okt 2026. "Wer dahinter steckt" = persönliche About-Section ohne Lebenslauf-Aufzählung.
 
 ## Zwei Codebasen
-1. **Live-Seite**: Next.js 14 (App Router), Vercel, DNS Cloudflare, Repo ~/foorgun.ai. Enthält /check (Lead-Magnet-Quiz), /impressum, /datenschutz, DE/EN-Toggle, Cookie-Banner, Vercel Analytics, app/sitemap.ts, app/robots.ts. Search Console ist eingerichtet, Sitemap eingereicht.
+1. **Live-Seite**: Next.js 14 (App Router), Vercel, DNS Cloudflare, Repo ~/foorgun.ai. Enthält /check (Lead-Magnet-Quiz), /impressum, /datenschutz, DE/EN-Toggle, Cookie-Banner (nur /check, für Cal.com), Umami Analytics (cookielos, lib/analytics.ts – neue Events dort im Typ EventName ergänzen), app/sitemap.ts, app/robots.ts. Search Console ist eingerichtet, Sitemap eingereicht.
 2. **Statischer Entwurf** (foorgun-site-v3.zip): src/build.py (Python, f-Strings) erzeugt index/websites/automation/software/ki-coaching.html + style.css. Selbst gehostete Schriften in fonts/ (Bricolage Grotesque, Instrument Sans). Design-Tokens: paper #FBFAF7, ink #0C0C0C, signal #C4521A.
    Build: `python3 src/build.py`. Konfiguration oben in build.py (EMAIL, WHATSAPP, CALL, HAS_WA).
 

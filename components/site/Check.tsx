@@ -1,6 +1,7 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { track } from "@/lib/analytics"
 import { translations } from "@/lib/i18n"
 import {
   CATEGORY_ORDER,
@@ -59,8 +60,18 @@ export default function Check({ lang }: { lang: Lang }) {
   const est = estimate(team, cats, hrs, handling)
   const top = getTopCategory(cats)
 
+  // Analytics: Start = erste Frage beantwortet, Abschluss = Ergebnis sichtbar
+  const started = useRef(false)
+  useEffect(() => {
+    if (step === 2 && !started.current) {
+      started.current = true
+      track("check_start", { source: "home" })
+    }
+    if (step === TOTAL + 1) track("check_complete", { source: "home", top_category: top ?? "none" })
+  }, [step, top])
+
   const reset = () => {
-    setCalOpen(false); setStep(1); setTeam(null); setCats([]); setHrs(null); setHandling(null); setTimeline(null)
+    started.current = false; setCalOpen(false); setStep(1); setTeam(null); setCats([]); setHrs(null); setHandling(null); setTimeline(null)
   }
 
   const single = (options: string[], value: number | null, pick: (i: number) => void, grid = false) => (
