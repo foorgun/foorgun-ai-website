@@ -5,8 +5,9 @@ Furkan Çetin, Wirtschaftsinformatiker, selbstständig als **foorgun.ai** (AI & 
 Ziel der Seite: qualifizierte Buchungen des kostenlosen 15-Min-Gesprächs (Cal: https://cal.eu/foorgun/15min), alternativ WhatsApp/E-Mail (hello@foorgun.com). Erfolgskennzahl: gebuchte Erstgespräche, nicht Seitenaufrufe.
 
 ## Positionierung (aktuell, Stand 29.11.2026)
-- Headline Startseite (bewusst so gewollt, nicht ändern): **"Bau ein Unternehmen, das für dich arbeitet. Nicht umgekehrt."**
-- Differenzierung direkt darunter: Prozess zuerst, nicht Tool. "Erst verstehe ich, wie du arbeitest. Dann baue ich das, was dir jede Woche Stunden spart."
+- Hero Startseite (seit 29.11.2026): Headline **"Schluss mit Copy-Paste zwischen euren Programmen."**, darunter: "Ich verbinde eure Tools so, dass Anfragen, Kundendaten und Rechnungen von allein am richtigen Ort landen. Zum Festpreis, live in 14 Tagen." CTA "Kostenlosen Zeit-Check buchen". Rechts animierte Beispiel-Karte (components/site/HeroDemo.tsx, Zeilen als `demoRows` in Home.tsx). Im Hero wird das Team mit "ihr/euch" angesprochen.
+- Marken-Satz **"Bau ein Unternehmen, das für dich arbeitet. Nicht umgekehrt."** steht jetzt als Überschrift im Abschluss-CTA der Startseite.
+- Differenzierung: Prozess zuerst, nicht Tool.
 - Leitidee: nicht Automatisierung/KI/Software verkaufen, sondern die Arbeit, die Kunden künftig nicht mehr von Hand machen müssen. Technik als Vertrauensbeweis, nicht als erste Botschaft.
 - Rolle: AI / Intelligent Automation Engineer. Drei Sparten, die aufeinander aufbauen: Automation → Software & Plattformen (interne Software, CRM, Kundenportale, Websites mit Online-Buchung) → KI-Coaching. Websites nicht in der Hauptnavigation, aber /websites bleibt (verlinkt von /software und Footer).
 - Ablauf: Zuerst verstehen → Klein anfangen → Dann ausbauen.
@@ -33,7 +34,8 @@ Next.js 14 (App Router), Vercel, DNS Cloudflare, Repo ~/foorgun.ai, Default-Bran
 - SEO: Meta/Canonical/hreflang über components/site/i18n.ts, OG-Images app/og-image/[lang], Structured Data components/site/JsonLd.tsx, app/sitemap.ts, app/robots.ts. Search Console eingerichtet, Sitemap eingereicht.
 - Analytics: Umami Cloud (cookielos), lib/analytics.ts. Neue Events im Typ EventName ergänzen. Vorhanden: cta_click, calendar_load, booking_completed, contact_click, check_start, check_complete, blog_to_service, language_switch.
 - Cookie-Banner nur auf /check (für Cal.com).
-- Bilder liegen lokal in public/ (about, logos, testimonials, icons).
+- Bilder liegen lokal in public/ (about, logos, testimonials, icons). Stockfotos der Use-Case-Karten in public/usecases (CC0, Quellen in CREDITS.txt).
+- Startseite: Reihenfolge Hero → Testimonials → typische Situationen → drei Bausteine als gestapelte Karten (components/site/ServiceStack.tsx) → Ablauf-Diagramm (Bpmn.tsx, mobil senkrecht) → echte Projekte.
 - Der statische Entwurf (foorgun-site-v3.zip) ist in die Next.js-Seite übernommen und nur noch Archiv. Umzug auf Coolify: irgendwann, geringe Priorität.
 - Strategie-Briefing vom 16.11.2026 (Zielgruppen, Use Cases, Blogplan): foorgun-website-strategie-briefing.md im Repo-Root (nicht eingecheckt). Hintergrund, keine Vorlage zum ungeprüften Übernehmen.
 

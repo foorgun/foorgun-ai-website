@@ -1,7 +1,8 @@
+import Image from "next/image"
 import Bpmn from "../Bpmn"
 import Check from "../Check"
-import Flow from "../Flow"
-import HeroDemo, { type DemoTask } from "../HeroDemo"
+import ServiceStack from "../ServiceStack"
+import HeroDemo, { type DemoRow } from "../HeroDemo"
 import Shell from "../Shell"
 import Story, { type Chapter } from "../Story"
 import Tools from "../Tools"
@@ -9,44 +10,37 @@ import { CALL } from "../config"
 import { href, UI, type Lang } from "../i18n"
 import { Cta, Faq, Hl, Section, Steps, Testimonials } from "../blocks"
 
-type Project = { tag: string; status: string; before: string; how: string; result: string; link?: string }
+type Project = { tag: string; before: string; how: string; result: string; link?: string }
 
 const T = {
   de: {
-    title1: "Bau ein Unternehmen, das für dich arbeitet.",
-    title2: "Nicht umgekehrt.",
+    title: "Schluss mit Copy-Paste zwischen euren Programmen.",
+    sub: "Ich verbinde eure Tools so, dass Anfragen, Kundendaten und Rechnungen von allein am richtigen Ort landen. Zum Festpreis, live in 14 Tagen.",
+    cta: "Kostenlosen Zeit-Check buchen",
+    micro: "15 Min · Du bekommst 3 Ideen, die sich bei euch lohnen",
+    person: "Intelligent Automation Engineer",
     lead: <>Weniger Zeit mit <Hl>E-Mails, Excel und Copy-Paste</Hl>. Mehr Zeit für deine Kunden und dein Geschäft.</>,
-    outcomes: [
-      <>Wiederkehrende Aufgaben laufen von allein. <Hl>Der erste Ablauf ist in 14 Tagen live.</Hl></>,
-      <>Deine Tools sind verbunden. Keine doppelten Eingaben, nichts bleibt mehr liegen.</>,
-      <>Kunden, Projekte und Termine an einem Ort statt in zehn Excel-Listen.</>,
-      <>Dein Team nutzt KI und die neuen Abläufe selbst.</>,
-    ],
-    line: "Excel, E-Mails, Copy-Paste? Erledigt sich ab jetzt von selbst.",
-    cta: "Kostenloses 15-Min-Gespräch",
-    note: "Erster Ablauf live in 14 Tagen",
     demo: {
-      title: "zurück. Diese Woche.", example: "Ein Beispiel. Deine Liste sieht anders aus.", badge: "automatisch", hour: "Std", hours: "Std", minutes: "Min",
-      alt: "Beispiel: Projektdaten in Excel tippen, Anfragen ins CRM übertragen, WhatsApp-Termine bestätigen, Pläne im Projektordner ablegen und Probetrainings eintragen laufen automatisch. Das spart in diesem Beispiel 3 Stunden 15 Minuten pro Woche.",
+      title: "Läuft ab jetzt von allein", example: "Beispiel", back: "pro Woche zurück", hour: "Std", hours: "Std", minutes: "Min",
+      alt: "Beispiel für Abläufe, die von allein laufen:",
     },
-    demoTasks: [
-      // Je Zeile eine typische Aufgabe aus der Zielgruppe: Architekturbüro, Agentur, Studio/Barbershop
-      { icon: "/icons/excel.svg", app: "Excel", label: "Projektdaten in Excel tippen", minutes: 45 },
-      { icon: "/icons/outlook.svg", app: "Outlook", label: "Anfragen ins CRM übertragen", minutes: 30 },
-      { icon: "/icons/whatsapp.svg", app: "WhatsApp", label: "WhatsApp-Termine bestätigen", minutes: 25 },
-      { icon: "/icons/pdf.svg", app: "PDF", label: "Pläne im Projektordner ablegen", minutes: 60 },
-      { icon: "/icons/google-calendar.svg", app: "Google Calendar", label: "Probetrainings eintragen", minutes: 35 },
-    ] as DemoTask[],
+    // Zeilen der Hero-Karte: Daten fließen von App A zu App B. Icons liegen in public/icons.
+    demoRows: [
+      { from: { icon: "/icons/outlook.svg", name: "Outlook" }, to: { icon: "/icons/hubspot.png", name: "HubSpot" }, label: "Neue Anfrage landet im CRM", minutes: 30 },
+      { from: { icon: "/icons/typeform.webp", name: "Typeform" }, to: { icon: "/icons/google-sheets.svg", name: "Google Sheets" }, label: "Briefing landet in der Projektliste", minutes: 25 },
+      { from: { icon: "/icons/clock.svg", name: "Zeiterfassung" }, to: { icon: "/icons/invoice.svg", name: "Rechnung" }, label: "Stunden werden zur Rechnung", minutes: 60 },
+      { from: { icon: "/icons/meta.svg", name: "Meta Ads" }, to: { icon: "/icons/pdf.svg", name: "PDF" }, label: "Kunden-Report baut sich selbst", minutes: 90 },
+    ] as DemoRow[],
     casesTitle: "Typische Situationen, in denen sich Automatisierung lohnt",
     casesLead: "Vier Beispiele aus dem Büroalltag – besonders für Agenturen und digitale Dienstleister. Jeweils mit Problem und Lösung, damit du siehst, wie das bei dir aussehen könnte.",
     problem: "Das Problem",
     solution: "Die Lösung",
     cases: [
-      { tag: "Agenturen & Dienstleister", status: "Typischer Anwendungsfall", problem: "Kundendaten werden zwischen Tools hin und her kopiert, Onboarding und Reports entstehen von Hand in Excel.", solution: "Daten fließen automatisch dorthin, wo sie gebraucht werden. Onboarding und Kundenreports laufen als fester Ablauf, dein Team prüft nur noch das Ergebnis." },
-      { tag: "Architektur & Planung", status: "In Umsetzung", problem: "Projektdaten aus Werkverträgen werden immer wieder von Hand in Excel übertragen.", solution: "Informationen aus den Verträgen werden mit KI für die Projektanlage aufbereitet. Dazu eine zentrale Projektübersicht und digitale Urlaubsanträge." },
-      { tag: "Handwerk & Bau", status: "Typischer Anwendungsfall", problem: "Abends noch Angebote schreiben, und das Nachfassen geht im Alltag unter.", solution: "Anfragen werden erfasst, ein Angebotsentwurf wird vorbereitet und du gibst frei. Offene Angebote werden zum richtigen Zeitpunkt nachverfolgt." },
-      { tag: "Beauty & Barber", status: "Umgesetzt", problem: "Termine laufen über WhatsApp, und für jede Buchungsplattform fällt ein Abo an.", solution: "Eine eigene Website mit integrierter Online-Terminbuchung, passend zu deinen Abläufen und mit mehr Kontrolle über den Buchungsprozess." },
-    ] as { tag: string; status: string; problem: string; solution: string }[],
+      { tag: "Agenturen & Dienstleister", img: "/usecases/agentur.jpg", problem: "Kundendaten werden zwischen Tools hin und her kopiert, Onboarding und Reports entstehen von Hand in Excel.", solution: "Daten fließen automatisch dorthin, wo sie gebraucht werden. Onboarding und Kundenreports laufen als fester Ablauf, dein Team prüft nur noch das Ergebnis." },
+      { tag: "Architektur & Planung", img: "/usecases/architektur.jpg", problem: "Projektdaten aus Werkverträgen werden immer wieder von Hand in Excel übertragen.", solution: "Informationen aus den Verträgen werden mit KI für die Projektanlage aufbereitet. Dazu eine zentrale Projektübersicht und digitale Urlaubsanträge." },
+      { tag: "Handwerk & Bau", img: "/usecases/handwerk.jpg", problem: "Abends noch Angebote schreiben, und das Nachfassen geht im Alltag unter.", solution: "Anfragen werden erfasst, ein Angebotsentwurf wird vorbereitet und du gibst frei. Offene Angebote werden zum richtigen Zeitpunkt nachverfolgt." },
+      { tag: "Beauty & Barber", img: "/usecases/barber.jpg", problem: "Termine laufen über WhatsApp, und für jede Buchungsplattform fällt ein Abo an.", solution: "Eine eigene Website mit integrierter Online-Terminbuchung, passend zu deinen Abläufen und mit mehr Kontrolle über den Buchungsprozess." },
+    ] as { tag: string; img: string; problem: string; solution: string }[],
     projectsTitle: "Echte Projekte",
     projectsLead: "Was ich bisher umgesetzt habe – und woran ich gerade arbeite.",
     before: "Ausgangslage",
@@ -54,17 +48,16 @@ const T = {
     result: "Ergebnis",
     caseLink: "Zur Fallstudie",
     projects: [
-      { tag: "Internationale Influencer-Agentur", status: "Umgesetzt", before: "Creator-Bewerbungen, Kundenlisten und Versanddaten für Produktproben wurden von Hand zwischen Tools hin und her kopiert.", how: "Bewerbungen werden automatisch erfasst und mit relevanten Informationen angereichert. Kundenlisten und Versanddaten entstehen daraus automatisch.", result: "Über 50.000 Bewerbungen in den ersten vier Monaten verarbeitet. 7 von 9 Prozessschritten laufen automatisch, die Auswahl bleibt beim Team.", link: "/blog/fallstudie-influencer-agentur" },
-      { tag: "Architekturbüro", status: "In Umsetzung", before: "Projektdaten aus Werkverträgen werden von Hand in Excel übertragen.", how: "Informationen aus den Verträgen werden mit KI für die Projektanlage aufbereitet. Dazu kommen eine zentrale Projektübersicht und digitale Urlaubsanträge.", result: "Das Projekt läuft noch. Ziel: weniger doppelte Eingaben und eine Übersicht für alle." },
-      { tag: "Kampfsport-Studio", status: "Umgesetzt", before: "Social-Media-Content entstand nebenher und kostete das Team jede Woche Zeit.", how: "Eine automatisierte Content-Pipeline, die den Ablauf von der Idee bis zum fertigen Beitrag strukturiert.", result: "Content entsteht als fester Ablauf statt nebenbei." },
-      { tag: "Barbershop", status: "Umgesetzt", before: "Termine liefen über eine kostenpflichtige externe Buchungsplattform.", how: "Eine eigene, minimalistische Website mit integrierter Online-Buchung.", result: "Eigene Präsenz mit direkter Buchung und volle Kontrolle über den Buchungsprozess." },
+      { tag: "Internationale Influencer-Agentur", before: "Creator-Bewerbungen, Kundenlisten und Versanddaten für Produktproben wurden von Hand zwischen Tools hin und her kopiert.", how: "Bewerbungen werden automatisch erfasst und mit relevanten Informationen angereichert. Kundenlisten und Versanddaten entstehen daraus automatisch.", result: "Über 50.000 Bewerbungen in den ersten vier Monaten verarbeitet. 7 von 9 Prozessschritten laufen automatisch, die Auswahl bleibt beim Team.", link: "/blog/fallstudie-influencer-agentur" },
+      { tag: "Architekturbüro", before: "Projektdaten aus Werkverträgen werden von Hand in Excel übertragen.", how: "Informationen aus den Verträgen werden mit KI für die Projektanlage aufbereitet. Dazu kommen eine zentrale Projektübersicht und digitale Urlaubsanträge.", result: "Das Projekt läuft noch. Ziel: weniger doppelte Eingaben und eine Übersicht für alle." },
+      { tag: "Kampfsport-Studio", before: "Social-Media-Content entstand nebenher und kostete das Team jede Woche Zeit.", how: "Eine automatisierte Content-Pipeline, die den Ablauf von der Idee bis zum fertigen Beitrag strukturiert.", result: "Content entsteht als fester Ablauf statt nebenbei." },
+      { tag: "Barbershop", before: "Termine liefen über eine kostenpflichtige externe Buchungsplattform.", how: "Eine eigene, minimalistische Website mit integrierter Online-Buchung.", result: "Eigene Präsenz mit direkter Buchung und volle Kontrolle über den Buchungsprozess." },
     ] as Project[],
     servicesTitle: "Drei Bausteine, die aufeinander aufbauen",
-    outcomesLead: "Was du davon hast, egal womit du anfängst:",
     nodes: [
-      { path: "/automation", who: "Automation · für Agenturen und Betriebe mit Routinearbeit", title: "Aufgaben automatisch erledigen", text: <>Ein wiederkehrender Ablauf läuft ab jetzt von allein – <Hl>in 14 Tagen live</Hl>.</>, more: "Zur Automation" },
-      { path: "/software", who: "Software & Plattformen · wenn aus Automationen ein System wird", title: "Eigene Systeme für deine Abläufe", text: <>Interne Software, CRM, Kundenportale und Websites mit Buchung – <Hl>alles an einem Ort</Hl>.</>, more: "Zu Software & Plattformen" },
-      { path: "/ki-coaching", who: "KI-Coaching · damit dein Team es nutzt", title: "Dein Team nutzt die neuen Abläufe selbst", text: <>Dein Team lernt, KI und die neuen Systeme <Hl>selbst einzusetzen</Hl>.</>, more: "Zum Coaching" },
+      { path: "/automation", preview: "automation" as const, category: "Automation", note: "für Agenturen und Betriebe mit Routinearbeit", title: "Aufgaben automatisch erledigen", text: <>Ein wiederkehrender Ablauf läuft ab jetzt von allein – <Hl>in 14 Tagen live</Hl>.</>, more: "Zur Automation" },
+      { path: "/software", preview: "software" as const, category: "Software & Plattformen", note: "wenn aus Automationen ein System wird", title: "Eigene Systeme für deine Abläufe", text: <>Interne Software, CRM, Kundenportale und Websites mit Buchung – <Hl>alles an einem Ort</Hl>.</>, more: "Zu Software & Plattformen" },
+      { path: "/ki-coaching", preview: "coaching" as const, category: "KI-Coaching", note: "damit dein Team es nutzt", title: "Dein Team nutzt die neuen Abläufe selbst", text: <>Dein Team lernt, KI und die neuen Systeme <Hl>selbst einzusetzen</Hl>.</>, more: "Zum Coaching" },
     ],
     approachTitle: <>Ich fange bei deinem Ablauf an, <em className="hl">nicht beim Tool.</em></>,
     approach: [
@@ -115,44 +108,37 @@ const T = {
       ["Was passiert, nachdem das Projekt abgeschlossen ist?", "Dir gehört alles. Vollständige Dokumentation, Übergabe und optional laufende Unterstützung per Monatsretainer — damit das System reibungslos weiterläuft."],
       ["Kannst du mit unseren bestehenden Tools arbeiten, oder müssen wir neue Software kaufen?", "Ich arbeite so weit wie möglich mit dem, was du schon hast. Falls ein neues Tool nötig ist, empfehle ich die kosteneffizienteste Option und richte sie für dich ein."],
     ] as [string, string][],
-    ctaTitle: "Lass uns schauen, wo du gerade Zeit verlierst.",
+    ctaTitle: "Bau ein Unternehmen, das für dich arbeitet. Nicht umgekehrt.",
     ctaText: "In 15 Minuten gehen wir durch, wie du heute arbeitest. Du bekommst eine ehrliche Einschätzung, was sich lohnt – auch wenn das Ergebnis ist, dass du mich nicht brauchst. Du brauchst keine Vorbereitung und keine technischen Vorkenntnisse.",
   },
   en: {
-    title1: "Build a business that works for you.",
-    title2: "Not the other way around.",
+    title: "Stop copy-pasting between your tools.",
+    sub: "I connect your tools so inquiries, client data and invoices land in the right place on their own. Fixed price, live in 14 days.",
+    cta: "Book a free time check",
+    micro: "15 min · You'll get 3 ideas worth automating",
+    person: "Intelligent Automation Engineer",
     lead: <>Less time on <Hl>email, Excel and copy-paste</Hl>. More time for your clients and your business.</>,
-    outcomes: [
-      <>Recurring tasks run on their own. <Hl>Your first workflow is live in 14 days.</Hl></>,
-      <>Your tools are connected. No duplicate entries, nothing falls through the cracks.</>,
-      <>Clients, projects and appointments in one place instead of ten spreadsheets.</>,
-      <>Your team uses AI and the new workflows on their own.</>,
-    ],
-    line: "Spreadsheets, emails, copy-paste? From now on, they handle themselves.",
-    cta: "Free 15-min call",
-    note: "First workflow live in 14 days",
     demo: {
-      title: "back. This week.", example: "An example. Your list will look different.", badge: "automated", hour: "hr", hours: "hrs", minutes: "min",
-      alt: "Example: typing project data into Excel, moving inquiries into the CRM, answering WhatsApp bookings, filing plans in project folders and adding trial sessions to the calendar run automatically. In this example that saves 3 hours 15 minutes per week.",
+      title: "Now runs on its own", example: "Example", back: "back per week", hour: "hr", hours: "hrs", minutes: "min",
+      alt: "Example of workflows that run on their own:",
     },
-    demoTasks: [
-      // One typical task per target group: architecture firm, agency, studio/barbershop
-      { icon: "/icons/excel.svg", app: "Excel", label: "Type project data into Excel", minutes: 45 },
-      { icon: "/icons/outlook.svg", app: "Outlook", label: "Move inquiries into the CRM", minutes: 30 },
-      { icon: "/icons/whatsapp.svg", app: "WhatsApp", label: "Answer WhatsApp bookings", minutes: 25 },
-      { icon: "/icons/pdf.svg", app: "PDF", label: "File plans in project folders", minutes: 60 },
-      { icon: "/icons/google-calendar.svg", app: "Google Calendar", label: "Add trial sessions to calendar", minutes: 35 },
-    ] as DemoTask[],
+    // Rows of the hero card: data flows from app A to app B. Icons live in public/icons.
+    demoRows: [
+      { from: { icon: "/icons/outlook.svg", name: "Outlook" }, to: { icon: "/icons/hubspot.png", name: "HubSpot" }, label: "New inquiry lands in the CRM", minutes: 30 },
+      { from: { icon: "/icons/typeform.webp", name: "Typeform" }, to: { icon: "/icons/google-sheets.svg", name: "Google Sheets" }, label: "Brief lands in the project list", minutes: 25 },
+      { from: { icon: "/icons/clock.svg", name: "Time tracking" }, to: { icon: "/icons/invoice.svg", name: "Invoice" }, label: "Hours turn into invoices", minutes: 60 },
+      { from: { icon: "/icons/meta.svg", name: "Meta Ads" }, to: { icon: "/icons/pdf.svg", name: "PDF" }, label: "Client report builds itself", minutes: 90 },
+    ] as DemoRow[],
     casesTitle: "Typical situations where automation pays off",
     casesLead: "Four examples from everyday office work – especially for agencies and digital service providers. Each with the problem and the solution, so you can see what it could look like for you.",
     problem: "The problem",
     solution: "The solution",
     cases: [
-      { tag: "Agencies & service providers", status: "Typical use case", problem: "Client data gets copied back and forth between tools, onboarding and reports are built by hand in Excel.", solution: "Data flows to where it's needed automatically. Onboarding and client reports run as a fixed process, your team only reviews the result." },
-      { tag: "Architecture & planning", status: "In progress", problem: "Project data from contracts is typed into Excel by hand, again and again.", solution: "Information from the contracts is prepared with AI for project setup. Plus a central project overview and digital leave requests." },
-      { tag: "Trades & construction", status: "Typical use case", problem: "Writing quotes in the evening, and follow-ups get lost in the daily routine.", solution: "Enquiries are captured, a quote draft is prepared and you approve it. Open quotes are followed up at the right time." },
-      { tag: "Beauty & barber", status: "Delivered", problem: "Appointments run through WhatsApp, and every booking platform comes with a subscription.", solution: "Your own website with built-in online booking, fitted to how you work, with more control over the booking process." },
-    ] as { tag: string; status: string; problem: string; solution: string }[],
+      { tag: "Agencies & service providers", img: "/usecases/agentur.jpg", problem: "Client data gets copied back and forth between tools, onboarding and reports are built by hand in Excel.", solution: "Data flows to where it's needed automatically. Onboarding and client reports run as a fixed process, your team only reviews the result." },
+      { tag: "Architecture & planning", img: "/usecases/architektur.jpg", problem: "Project data from contracts is typed into Excel by hand, again and again.", solution: "Information from the contracts is prepared with AI for project setup. Plus a central project overview and digital leave requests." },
+      { tag: "Trades & construction", img: "/usecases/handwerk.jpg", problem: "Writing quotes in the evening, and follow-ups get lost in the daily routine.", solution: "Enquiries are captured, a quote draft is prepared and you approve it. Open quotes are followed up at the right time." },
+      { tag: "Beauty & barber", img: "/usecases/barber.jpg", problem: "Appointments run through WhatsApp, and every booking platform comes with a subscription.", solution: "Your own website with built-in online booking, fitted to how you work, with more control over the booking process." },
+    ] as { tag: string; img: string; problem: string; solution: string }[],
     projectsTitle: "Real projects",
     projectsLead: "What I've delivered so far – and what I'm working on right now.",
     before: "Starting point",
@@ -160,17 +146,16 @@ const T = {
     result: "Outcome",
     caseLink: "Read the case study",
     projects: [
-      { tag: "International influencer agency", status: "Delivered", before: "Creator applications, client lists and shipping data for product samples were copied between tools by hand.", how: "Applications are captured automatically and enriched with relevant information. Client lists and shipping data are generated from that automatically.", result: "More than 50,000 applications processed in the first four months. 7 of 9 process steps run automatically, the selection stays with the team.", link: "/blog/case-study-influencer-agency" },
-      { tag: "Architecture firm", status: "In progress", before: "Project data from contracts is typed into Excel by hand.", how: "Information from the contracts is prepared with AI for project setup. Plus a central project overview and digital leave requests.", result: "The project is still running. Goal: fewer duplicate entries and one overview for everyone." },
-      { tag: "Martial arts studio", status: "Delivered", before: "Social media content was produced on the side and cost the team time every week.", how: "An automated content pipeline that structures the process from idea to finished post.", result: "Content is now a fixed process instead of a side task." },
-      { tag: "Barbershop", status: "Delivered", before: "Appointments ran through a paid external booking platform.", how: "Its own minimalist website with built-in online booking.", result: "Its own presence with direct booking and full control over the booking process." },
+      { tag: "International influencer agency", before: "Creator applications, client lists and shipping data for product samples were copied between tools by hand.", how: "Applications are captured automatically and enriched with relevant information. Client lists and shipping data are generated from that automatically.", result: "More than 50,000 applications processed in the first four months. 7 of 9 process steps run automatically, the selection stays with the team.", link: "/blog/case-study-influencer-agency" },
+      { tag: "Architecture firm", before: "Project data from contracts is typed into Excel by hand.", how: "Information from the contracts is prepared with AI for project setup. Plus a central project overview and digital leave requests.", result: "The project is still running. Goal: fewer duplicate entries and one overview for everyone." },
+      { tag: "Martial arts studio", before: "Social media content was produced on the side and cost the team time every week.", how: "An automated content pipeline that structures the process from idea to finished post.", result: "Content is now a fixed process instead of a side task." },
+      { tag: "Barbershop", before: "Appointments ran through a paid external booking platform.", how: "Its own minimalist website with built-in online booking.", result: "Its own presence with direct booking and full control over the booking process." },
     ] as Project[],
     servicesTitle: "Three building blocks that build on each other",
-    outcomesLead: "What you get, wherever you start:",
     nodes: [
-      { path: "/automation", who: "Automation · for agencies and teams with routine work", title: "Get recurring tasks done automatically", text: <>A recurring process runs on its own from now on – <Hl>live in 14 days</Hl>.</>, more: "Go to automation" },
-      { path: "/software", who: "Software & platforms · when automations become a system", title: "Your own systems for your workflows", text: <>Internal software, CRM, client portals and websites with booking – <Hl>all in one place</Hl>.</>, more: "Go to software & platforms" },
-      { path: "/ki-coaching", who: "AI coaching · so your team uses it", title: "Your team runs the new workflows themselves", text: <>Your team learns to use AI and the new systems <Hl>on their own</Hl>.</>, more: "Go to coaching" },
+      { path: "/automation", preview: "automation" as const, category: "Automation", note: "for agencies and teams with routine work", title: "Get recurring tasks done automatically", text: <>A recurring process runs on its own from now on – <Hl>live in 14 days</Hl>.</>, more: "Go to automation" },
+      { path: "/software", preview: "software" as const, category: "Software & platforms", note: "when automations become a system", title: "Your own systems for your workflows", text: <>Internal software, CRM, client portals and websites with booking – <Hl>all in one place</Hl>.</>, more: "Go to software & platforms" },
+      { path: "/ki-coaching", preview: "coaching" as const, category: "AI coaching", note: "so your team uses it", title: "Your team runs the new workflows themselves", text: <>Your team learns to use AI and the new systems <Hl>on their own</Hl>.</>, more: "Go to coaching" },
     ],
     approachTitle: <>I start with your process, <em className="hl">not with the tool.</em></>,
     approach: [
@@ -221,7 +206,7 @@ const T = {
       ["What happens after the project is done?", "You own everything. Full documentation, handover, and optional ongoing support via a monthly retainer — so the system keeps running smoothly."],
       ["Can you work with our existing tools, or do we need to buy new software?", "I work with what you already have wherever possible. If a new tool is needed, I'll recommend the most cost-effective option and set it up for you."],
     ] as [string, string][],
-    ctaTitle: "Let's find out where you're losing time.",
+    ctaTitle: "Build a business that works for you. Not the other way around.",
     ctaText: "In 15 minutes we'll walk through how you work today. You'll get an honest assessment of what's worth doing – even if the answer is that you don't need me. No preparation or technical knowledge needed.",
   },
 }
@@ -235,16 +220,23 @@ export default function Home({ lang }: { lang: Lang }) {
           <div className="hero-grid">
             <div>
               <h1 className="hero-title">
-                {t.title1} <span className="line2">{t.title2}</span>
+                {/* Wörter mit Bindestrich nicht umbrechen ("Copy-Paste") */}
+                {t.title.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="nowrap">{w}</span> : w))}
               </h1>
-              <p className="lead">{t.line}</p>
+              <p className="lead">{t.sub}</p>
               <div className="actions"><a className="btn" href={CALL}>{t.cta}</a></div>
-              <p className="hero-sub hero-note">{t.note}</p>
+              <p className="hero-micro">{t.micro}</p>
+              <p className="hero-person">
+                <Image src="/about/furkan-portrait.jpg" alt="" width={32} height={32} sizes="32px" />
+                <span><strong>Furkan Çetin</strong> · {t.person}</span>
+              </p>
             </div>
-            <HeroDemo labels={t.demo} tasks={t.demoTasks} />
+            <HeroDemo labels={t.demo} rows={t.demoRows} />
           </div>
         </div>
       </section>
+
+      <Testimonials lang={lang} keys={["daniela", "sandra", "patrick"]} logos />
 
       <section className="rule" id="beispiele">
         <div className="wrap">
@@ -252,11 +244,12 @@ export default function Home({ lang }: { lang: Lang }) {
           <p className="lead">{t.casesLead}</p>
           <div className="usecases">
             {t.cases.map((c) => (
-              <article key={c.tag} className="usecase">
-                <p className="uc-meta"><span className="uc-tag">{c.tag}</span><span className="uc-status">{c.status}</span></p>
-                <h3>{t.problem}</h3>
+              <article key={c.tag} className="usecase has-img">
+                <Image className="uc-img" src={c.img} alt="" width={640} height={400} sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 280px" />
+                <p className="uc-meta"><span className="uc-tag">{c.tag}</span></p>
+                <h3 className="uc-problem">{t.problem}</h3>
                 <p>{c.problem}</p>
-                <h3>{t.solution}</h3>
+                <h3 className="uc-solution">{t.solution}</h3>
                 <p>{c.solution}</p>
               </article>
             ))}
@@ -267,12 +260,8 @@ export default function Home({ lang }: { lang: Lang }) {
       <section className="rule">
         <div className="wrap">
           <h2 id="leistungen" className="services-title flush">{t.servicesTitle}</h2>
-          <p className="lead">{t.outcomesLead}</p>
-          <ul className="outcomes">
-            {t.outcomes.map((o, n) => <li key={n}>{o}</li>)}
-          </ul>
-          <Flow nodes={t.nodes.map((n) => ({ ...n, href: href(lang, n.path) }))} />
         </div>
+        <ServiceStack items={t.nodes.map((n) => ({ ...n, href: href(lang, n.path) }))} />
       </section>
 
       <section className="rule">
@@ -293,13 +282,13 @@ export default function Home({ lang }: { lang: Lang }) {
           <p className="lead">{t.projectsLead}</p>
           <div className="usecases">
             {t.projects.map((c) => (
-              <article key={c.tag} className="usecase">
-                <p className="uc-meta"><span className="uc-tag">{c.tag}</span><span className="uc-status">{c.status}</span></p>
-                <h3>{t.before}</h3>
+              <article key={c.tag} className="usecase uc-project">
+                <p className="uc-meta"><span className="uc-tag">{c.tag}</span></p>
+                <h3 className="uc-problem">{t.before}</h3>
                 <p>{c.before}</p>
-                <h3>{t.how}</h3>
+                <h3 className="uc-how">{t.how}</h3>
                 <p>{c.how}</p>
-                <h3>{t.result}</h3>
+                <h3 className="uc-solution">{t.result}</h3>
                 <p>{c.result}</p>
                 {c.link && <p><a className="more" href={href(lang, c.link)}>{t.caseLink} →</a></p>}
               </article>
@@ -314,8 +303,6 @@ export default function Home({ lang }: { lang: Lang }) {
         <h2>{t.stepsTitle}</h2>
         <Steps items={t.steps} />
       </Section>
-
-      <Testimonials lang={lang} keys={["daniela", "sandra", "patrick"]} logos />
 
       <Story id="ueber-mich" labels={t.story.labels} chapters={t.story.chapters} />
 
