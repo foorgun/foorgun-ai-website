@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import type { ReactNode } from "react"
 import { ConsentProvider } from "@/lib/consent"
-import CtaTracking from "./CtaTracking"
+import UmamiScript from "@/components/UmamiScript"
+import ClickTracking from "./ClickTracking"
 import JsonLd, { orgSchema } from "./JsonLd"
 import type { Lang } from "./i18n"
 import "../../app/globals.css"
@@ -27,8 +27,8 @@ export default function SiteRoot({ lang, children }: { lang: Lang; children: Rea
         <ConsentProvider>
           <div className="v3">{children}</div>
         </ConsentProvider>
-        <CtaTracking />
-        <Analytics />
+        <ClickTracking />
+        <UmamiScript />
       </body>
     </html>
   )

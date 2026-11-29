@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useLang, type Lang } from "@/lib/i18n"
 import LeadMagnet from "@/components/LeadMagnet"
 import CalEmbedInline from "@/components/CalEmbedInline"
+import { track } from "@/lib/analytics"
 
 const LANGS: Lang[] = ["EN", "DE"]
 
@@ -22,7 +23,10 @@ export default function CheckPage() {
               <span key={l} className="flex items-center">
                 {i > 0 && <span className="mx-1.5 text-white/[0.15] select-none">·</span>}
                 <button
-                  onClick={() => setLang(l)}
+                  onClick={() => {
+                    if (l !== lang) track("language_switch", { to: l.toLowerCase() })
+                    setLang(l)
+                  }}
                   className="transition-colors duration-150"
                   style={{ color: lang === l ? "#C4521A" : "rgba(245,243,238,0.25)" }}
                 >

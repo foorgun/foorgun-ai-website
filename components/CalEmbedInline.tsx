@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { ArrowRight } from "lucide-react"
+import { track } from "@/lib/analytics"
 import { useConsent } from "@/lib/consent"
 import { useLang } from "@/lib/i18n"
 
@@ -101,6 +102,10 @@ export default function CalEmbedInline({ ctaLabel }: { ctaLabel: string }) {
         },
       })
       window.Cal.ns[NAMESPACE]("on", {
+        action: "bookingSuccessful",
+        callback: () => track("booking_completed", { source: "check_page" }),
+      })
+      window.Cal.ns[NAMESPACE]("on", {
         action: "linkFailed",
         callback: () => {
           if (!cancelled) setStatus("failed")
@@ -124,7 +129,10 @@ export default function CalEmbedInline({ ctaLabel }: { ctaLabel: string }) {
           {t.cookies.calBlockedText}
         </p>
         <button
-          onClick={() => setLoadedByClick(true)}
+          onClick={() => {
+            setLoadedByClick(true)
+            track("calendar_load", { source: "check_page" })
+          }}
           className="inline-flex items-center gap-2 bg-accent text-white font-mono text-sm font-medium px-6 py-3 rounded-full hover:opacity-90 transition-opacity duration-150"
         >
           {t.cookies.calLoadButton}

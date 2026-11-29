@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { track } from "@/lib/analytics"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 import { SlidingNumber } from "@/components/ui/sliding-number"
@@ -114,6 +115,16 @@ export default function LeadMagnet({ embedCal }: { embedCal?: React.ReactNode })
 
   const liveEstimate = estimate(teamSizeIndex, selectedCategories, hoursIndex, handlingIndex)
   const topCategory = getTopCategory(selectedCategories)
+
+  // Analytics: Start = erste Frage beantwortet, Abschluss = Ergebnis sichtbar
+  const started = useRef(false)
+  useEffect(() => {
+    if (screen === 2 && !started.current) {
+      started.current = true
+      track("check_start", { source: "check_page" })
+    }
+    if (screen === "result") track("check_complete", { source: "check_page", top_category: topCategory ?? "none" })
+  }, [screen, topCategory])
 
   function toggleCategory(category: Category) {
     setSelectedCategories((prev) =>
