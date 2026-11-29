@@ -20,7 +20,6 @@ const T = {
     auto: "auto",
     legendAuto: "läuft automatisch",
     legendManual: "bleibt bei dir",
-    hint: "Zum Ansehen seitlich wischen",
   },
   en: {
     caption: "Example: from enquiry to quote",
@@ -38,7 +37,6 @@ const T = {
     auto: "auto",
     legendAuto: "runs automatically",
     legendManual: "stays with your team",
-    hint: "Swipe sideways to see it all",
   },
 }
 
@@ -46,13 +44,13 @@ const W = 156
 const H = 72
 const Y = 84 // Oberkante der Aufgaben in der Hauptzeile
 
-function Task({ x, y = Y, lines, auto, autoLabel }: { x: number; y?: number; lines: string[]; auto?: boolean; autoLabel: string }) {
+function Task({ x, y = Y, w = W, lines, auto, autoLabel }: { x: number; y?: number; w?: number; lines: string[]; auto?: boolean; autoLabel: string }) {
   return (
     <g className={auto ? "task auto" : "task"}>
-      <rect x={x} y={y} width={W} height={H} rx={12} />
-      <text x={x + W / 2} y={y + H / 2 - 4} textAnchor="middle">
-        <tspan x={x + W / 2}>{lines[0]}</tspan>
-        <tspan x={x + W / 2} dy={18}>{lines[1]}</tspan>
+      <rect x={x} y={y} width={w} height={H} rx={12} />
+      <text x={x + w / 2} y={y + H / 2 - 4} textAnchor="middle">
+        <tspan x={x + w / 2}>{lines[0]}</tspan>
+        <tspan x={x + w / 2} dy={18}>{lines[1]}</tspan>
       </text>
       {auto && (
         <g className="badge">
@@ -71,7 +69,7 @@ export default function Bpmn({ lang }: { lang: Lang }) {
     <figure className="bpmn">
       <figcaption>{t.caption}</figcaption>
       <div className="bpmn-scroll">
-        <svg viewBox="0 0 1050 330" role="img" aria-label={t.caption}>
+        <svg className="bpmn-wide" viewBox="0 0 1050 330" role="img" aria-label={t.caption}>
           <defs>
             <marker id="bpmn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
               <path d="M0 0L10 5L0 10z" />
@@ -123,11 +121,53 @@ export default function Bpmn({ lang }: { lang: Lang }) {
             <tspan x={1000} dy={16}>{t.end[1]}</tspan>
           </text>
         </svg>
+
+        {/* Mobil: derselbe Ablauf senkrecht, damit nichts seitlich gescrollt werden muss */}
+        <svg className="bpmn-tall" viewBox="0 0 340 624" role="img" aria-label={t.caption}>
+          <defs>
+            <marker id="bpmn-arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" />
+            </marker>
+          </defs>
+
+          <circle className="event" cx={100} cy={24} r={16} />
+          <text className="lbl" x={126} y={28}>{t.start.join(" ")}</text>
+
+          <g className="flow-line v">
+            <path d="M100 40V62" />
+            <path d="M100 136V166" />
+            <path d="M100 224V256" />
+            <path d="M100 330V360" />
+            <path d="M100 434V464" />
+            <path d="M100 538V566" />
+            {/* nein-Zweig und Schleife zurück */}
+            <path d="M128 196H194" />
+            <path d="M263 160V100H180" />
+          </g>
+
+          <Task x={22} y={64} lines={t.a} auto autoLabel={t.auto} />
+
+          <g className="gateway">
+            <path d="M100 168L128 196L100 224L72 196z" />
+            <path className="x" d="M92 188L108 204M108 188L92 204" />
+          </g>
+          <text className="lbl strong" x={64} y={200} textAnchor="end">{t.gate}</text>
+          <text className="lbl" x={110} y={244}>{t.yes}</text>
+          <text className="lbl" x={146} y={188}>{t.no}</text>
+          <text className="lbl" x={224} y={92} textAnchor="middle">{t.loop}</text>
+
+          <Task x={196} y={160} w={136} lines={t.e} auto autoLabel={t.auto} />
+          <Task x={22} y={258} lines={t.b} autoLabel={t.auto} />
+          <Task x={22} y={362} lines={t.c} auto autoLabel={t.auto} />
+          <Task x={22} y={466} lines={t.d} auto autoLabel={t.auto} />
+
+          <circle className="event end" cx={100} cy={588} r={18} />
+          <text className="lbl" x={130} y={592}>{t.end.join(" ")}</text>
+        </svg>
       </div>
       <div className="bpmn-legend">
         <span><i className="auto" />{t.legendAuto}</span>
         <span><i />{t.legendManual}</span>
-        <span className="bpmn-hint">{t.hint}</span>
       </div>
     </figure>
   )
