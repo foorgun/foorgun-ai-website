@@ -160,6 +160,7 @@ const LOGOS = [
   { name: "ViUnlimited", src: "/logos/viunlimited.png", w: 326, h: 161 },
   { name: "ABM Becker & Cetin", src: "/logos/abm-becker-cetin.png", w: 252, h: 128 },
   { name: "Patrick Wings", src: "/logos/patrick-wings.png", w: 282, h: 278 },
+  { name: "YVEA studio", src: "/logos/yvea-studio.png", w: 672, h: 195 },
 ]
 
 export function Testimonials({ lang, keys, logos = false }: { lang: Lang; keys: (keyof typeof TESTIS)[]; logos?: boolean }) {
