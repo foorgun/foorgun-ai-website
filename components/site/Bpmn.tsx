@@ -123,7 +123,7 @@ export default function Bpmn({ lang }: { lang: Lang }) {
         </svg>
 
         {/* Mobil: derselbe Ablauf senkrecht, damit nichts seitlich gescrollt werden muss */}
-        <svg className="bpmn-tall" viewBox="0 0 340 624" role="img" aria-label={t.caption}>
+        <svg className="bpmn-tall" viewBox="-22 0 362 624" role="img" aria-label={t.caption}>
           <defs>
             <marker id="bpmn-arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
               <path d="M0 0L10 5L0 10z" />
