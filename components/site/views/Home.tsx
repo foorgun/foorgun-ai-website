@@ -218,7 +218,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <section className="hero hero-home">
         <div className="wrap">
           <div className="hero-grid">
-            <div>
+            <div className="hero-copy">
               <h1 className="hero-title">
                 {/* Wörter mit Bindestrich nicht umbrechen ("Copy-Paste") */}
                 {t.title.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="nowrap">{w}</span> : w))}

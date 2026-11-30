@@ -642,6 +642,21 @@ body.v3-body { overflow-x: clip; }
   .v3 .hero-home .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .v3 .hero-card-wrap { max-width: 480px; }
 }
+/* Handy (v. a. Instagram-Browser mit wenig Höhe): Text kompakt, Karte direkt
+   unter dem Button, damit sie auf dem ersten Bildschirm zu sehen ist.
+   Die Vertrauenszeile rutscht unter die Karte. */
+@media (max-width: 760px) {
+  .v3 .hero-home { padding: 24px 0 48px; }
+  .v3 .hero-home .hero-grid { display: flex; flex-direction: column; gap: 0; }
+  .v3 .hero-copy { display: contents; }
+  .v3 .hero-home h1.hero-title { font-size: 2.05rem; max-width: none; }
+  .v3 .hero-home .lead { margin-top: 14px; font-size: 1.05rem; line-height: 1.45; }
+  .v3 .hero-home .actions { margin-top: 20px; }
+  .v3 .hero-home .actions .btn { display: block; text-align: center; }
+  .v3 .hero-micro { margin-top: 10px; text-align: center; }
+  .v3 .hero-home .hero-card-wrap { order: 1; margin-top: 24px; width: 100%; }
+  .v3 .hero-person { order: 2; margin-top: 22px; }
+}
 @media (max-width: 760px) {
   .v3 .hero-card-wrap { padding-right: 8px; }
   .v3 .hero-demo { padding: 16px 16px 6px; box-shadow: 6px 6px 0 var(--signal); }
