@@ -15,6 +15,7 @@ type Project = { tag: string; before: string; how: string; result: string; link?
 const T = {
   de: {
     title: "Schluss mit Copy-Paste zwischen euren Programmen.",
+    subShort: "Anfragen, Kundendaten und Rechnungen landen von allein am richtigen Ort. Zum Festpreis, live in 14 Tagen.",
     sub: "Ich verbinde eure Tools so, dass Anfragen, Kundendaten und Rechnungen von allein am richtigen Ort landen. Zum Festpreis, live in 14 Tagen.",
     cta: "Kostenlosen Zeit-Check buchen",
     micro: "15 Min · Du bekommst 3 Ideen, die sich bei euch lohnen",
@@ -113,6 +114,7 @@ const T = {
   },
   en: {
     title: "Stop copy-pasting between your tools.",
+    subShort: "Inquiries, client data and invoices land in the right place on their own. Fixed price, live in 14 days.",
     sub: "I connect your tools so inquiries, client data and invoices land in the right place on their own. Fixed price, live in 14 days.",
     cta: "Book a free time check",
     micro: "15 min · You'll get 3 ideas worth automating",
@@ -223,7 +225,7 @@ export default function Home({ lang }: { lang: Lang }) {
                 {/* Wörter mit Bindestrich nicht umbrechen ("Copy-Paste") */}
                 {t.title.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="nowrap">{w}</span> : w))}
               </h1>
-              <p className="lead">{t.sub}</p>
+              <p className="lead"><span className="only-wide">{t.sub}</span><span className="only-narrow">{t.subShort}</span></p>
               <div className="actions"><a className="btn" href={CALL}>{t.cta}</a></div>
               <p className="hero-micro">{t.micro}</p>
               <p className="hero-person">
