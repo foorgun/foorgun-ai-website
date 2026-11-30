@@ -642,30 +642,38 @@ body.v3-body { overflow-x: clip; }
   .v3 .hero-home .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .v3 .hero-card-wrap { max-width: 480px; }
 }
-/* Handy (v. a. Instagram-Browser mit wenig Höhe): Text kompakt, Karte direkt
-   unter dem Button, damit sie auf dem ersten Bildschirm zu sehen ist.
-   Die Vertrauenszeile rutscht unter die Karte. */
+/* Handy (v. a. Instagram-Browser mit wenig Höhe): Headline, dann die kompakte
+   Karte, dann kurzer Text und Button, alles auf dem ersten Bildschirm.
+   Die Vertrauenszeile steht darunter. */
+.v3 .only-narrow { display: none; }
 @media (max-width: 760px) {
-  .v3 .hero-home { padding: 24px 0 48px; }
+  .v3 .only-wide { display: none; }
+  .v3 .only-narrow { display: inline; }
+  .v3 .hero-home { padding: 22px 0 48px; }
   .v3 .hero-home .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .v3 .hero-copy { display: contents; }
-  .v3 .hero-home h1.hero-title { font-size: 2.05rem; max-width: none; }
-  .v3 .hero-home .lead { margin-top: 14px; font-size: 1.05rem; line-height: 1.45; }
-  .v3 .hero-home .actions { margin-top: 20px; }
+  .v3 .hero-home h1.hero-title { order: 0; font-size: 1.95rem; max-width: none; }
+  .v3 .hero-home .hero-card-wrap { order: 1; margin-top: 16px; width: 100%; padding: 0 6px 6px 0; }
+  .v3 .hero-home .lead { order: 2; margin-top: 14px; font-size: 1rem; line-height: 1.4; max-width: none; }
+  .v3 .hero-home .actions { order: 3; margin-top: 14px; }
   .v3 .hero-home .actions .btn { flex: 1; text-align: center; }
-  .v3 .hero-micro { margin-top: 10px; }
-  .v3 .hero-home .hero-card-wrap { order: 1; margin-top: 24px; width: 100%; }
-  .v3 .hero-person { order: 2; margin-top: 22px; }
-}
-@media (max-width: 760px) {
-  .v3 .hero-card-wrap { padding-right: 8px; }
-  .v3 .hero-demo { padding: 16px 16px 6px; box-shadow: 6px 6px 0 var(--signal); }
-  .v3 .hd-num { height: 2.3rem; font-size: 2rem; }
-  .v3 .hd-rows li { gap: 10px; height: 60px; }
-  .v3 .hd-app { width: 28px; height: 28px; border-radius: 8px; }
-  .v3 .hd-app img { width: 16px; height: 16px; }
-  .v3 .hd-line { width: 22px; margin: 0 3px; }
-  .v3 .hd-label { font-size: .86rem; line-height: 1.25; }
+  .v3 .hero-micro { order: 4; margin-top: 8px; }
+  .v3 .hero-person { order: 5; margin-top: 22px; }
+
+  /* kompakte Karte */
+  .v3 .hero-demo { padding: 11px 14px 2px; box-shadow: 5px 5px 0 var(--signal); }
+  .v3 .hd-head { font-size: .72rem; }
+  .v3 .hd-sum { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; padding-bottom: 8px; }
+  .v3 .hd-num { height: 2rem; font-size: 1.65rem; line-height: 2rem; }
+  .v3 .hd-sumtext { font-size: .85rem; }
+  .v3 .hd-rows li { gap: 9px; height: 40px; }
+  .v3 .hd-app { width: 24px; height: 24px; border-radius: 7px; }
+  .v3 .hd-app img { width: 14px; height: 14px; }
+  .v3 .hd-line { width: 18px; margin: 0 3px; }
+  .v3 .hd-dot { width: 6px; height: 6px; margin-top: -3px; }
+  .v3 .hd-label { font-size: .82rem; line-height: 1.2; }
+  .v3 .hd-ok, .v3 .hd-check { width: 18px; height: 18px; }
+  .v3 .hd-gain { font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .v3 .hero-demo, .v3 .hero-demo *, .v3 .hero-demo *::before, .v3 .hero-demo *::after { transition: none !important; animation: none !important; }
