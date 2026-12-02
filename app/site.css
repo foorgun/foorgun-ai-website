@@ -600,6 +600,38 @@ body.v3-body { overflow-x: clip; }
 .v3 .hd-num { display: block; height: 2.6rem; font-family: var(--display); font-weight: 700; font-size: 2.3rem; line-height: 1.15; letter-spacing: -.03em; color: var(--ok); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .v3 .hd-sumtext { display: block; font-size: .95rem; color: var(--muted); }
 
+/* Bühne: Chaos-Ebene liegt über den Zeilen, die Zeilen geben die Höhe vor */
+.v3 .hd-stage { position: relative; }
+.v3 .hd-chaos { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.v3 .hd-rows { transition: opacity .45s ease .2s; }
+.v3 .hd-phase-chaos .hd-rows, .v3 .hd-phase-zap .hd-rows { opacity: 0; transition: opacity .3s ease; }
+.v3 .hd-phase-chaos .hd-chaos, .v3 .hd-phase-zap .hd-chaos { opacity: 1; }
+
+/* Verhedderte Linien hinter den Chaos-Logos */
+.v3 .hd-tangle { position: absolute; inset: 6% 4%; width: 92%; height: 88%; overflow: visible; }
+.v3 .hd-tangle path { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+.v3 .hd-tangle .hd-tangle-hot { stroke: var(--signal); opacity: .45; }
+.v3 .hd-phase-zap .hd-tangle { opacity: 0; transition: opacity .25s ease; }
+
+/* Chaos-Logos: schwirren, in der Zap-Phase werden sie zur Mitte eingesammelt */
+.v3 .hd-float { position: absolute; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); box-shadow: 2px 2px 0 var(--line); transform: translate(-50%, -50%); }
+.v3 .hd-float img { display: block; width: 18px; height: 18px; object-fit: contain; }
+.v3 .hd-phase-chaos .hd-float { animation: hd-drift 3s ease-in-out infinite alternate; }
+.v3 .hd-phase-zap .hd-float { left: 50% !important; top: 50% !important; opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(10deg); transition: left .55s cubic-bezier(.55, 0, .7, .9), top .55s cubic-bezier(.55, 0, .7, .9), opacity .5s ease .1s, transform .55s ease; }
+
+/* KI-Badge: zündet in der Mitte und sammelt das Chaos ein */
+.v3 .hd-ai { position: absolute; left: 50%; top: 50%; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; transform: translate(-50%, -50%) scale(0); }
+.v3 .hd-ai svg { display: block; }
+.v3 .hd-phase-zap .hd-ai { transform: translate(-50%, -50%) scale(1); transition: transform .45s var(--bounce) .1s; }
+.v3 .hd-ai::before { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid var(--signal); opacity: 0; }
+.v3 .hd-phase-zap .hd-ai::before { animation: hd-ping .8s ease-out .25s; }
+
+@keyframes hd-drift {
+  from { transform: translate(-50%, -50%) rotate(-7deg) translate(-4px, 3px); }
+  to { transform: translate(-50%, -50%) rotate(8deg) translate(5px, -4px); }
+}
+@keyframes hd-ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
+
 .v3 .hd-rows { list-style: none; margin: 0; padding: 0; }
 .v3 .hd-rows li { display: flex; align-items: center; gap: 12px; height: 62px; border-bottom: 1px solid var(--line); }
 .v3 .hd-rows li:last-child { border-bottom: 0; }
@@ -674,10 +706,13 @@ body.v3-body { overflow-x: clip; }
   .v3 .hd-label { font-size: .82rem; line-height: 1.2; }
   .v3 .hd-ok, .v3 .hd-check { width: 18px; height: 18px; }
   .v3 .hd-gain { font-size: .72rem; }
+  .v3 .hd-float { width: 26px; height: 26px; border-radius: 8px; }
+  .v3 .hd-float img { width: 15px; height: 15px; }
+  .v3 .hd-ai { padding: 5px 11px; font-size: .74rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .v3 .hero-demo, .v3 .hero-demo *, .v3 .hero-demo *::before, .v3 .hero-demo *::after { transition: none !important; animation: none !important; }
-  .v3 .hd-dot, .v3 .hd-gain { display: none; }
+  .v3 .hd-dot, .v3 .hd-gain, .v3 .hd-chaos { display: none; }
 }
 
 /* Leistungen als gestapelte Karten (ServiceStack): jede Karte bleibt oben

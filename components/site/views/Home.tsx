@@ -12,6 +12,19 @@ import { Cta, Faq, Hl, Section, Steps, Testimonials } from "../blocks"
 
 type Project = { tag: string; before: string; how: string; result: string; link?: string }
 
+// Logos der Chaos-Phase in der Hero-Karte (schwirren durcheinander, bis die KI aufräumt).
+// Bewusst bekannte Alltagstools, damit man sich sofort wiedererkennt. Icons liegen in public/icons.
+const chaosIcons = [
+  "/icons/outlook.svg",
+  "/icons/excel.svg",
+  "/icons/gmail.png",
+  "/icons/google-sheets.svg",
+  "/icons/whatsapp.svg",
+  "/icons/pdf.svg",
+  "/icons/hubspot.png",
+  "/icons/invoice.svg",
+]
+
 const T = {
   de: {
     title: "Schluss mit Copy-Paste zwischen euren Programmen.",
@@ -22,14 +35,14 @@ const T = {
     person: "Intelligent Automation Engineer",
     lead: <>Weniger Zeit mit <Hl>E-Mails, Excel und Copy-Paste</Hl>. Mehr Zeit für deine Kunden und dein Geschäft.</>,
     demo: {
-      title: "Läuft ab jetzt von allein", example: "Beispiel", back: "pro Woche zurück", hour: "Std", hours: "Std", minutes: "Min",
+      chaos: "Vorher: alles von Hand", title: "Läuft ab jetzt von allein", ai: "KI", example: "Beispiel", back: "pro Woche zurück", hour: "Std", hours: "Std", minutes: "Min",
       alt: "Beispiel für Abläufe, die von allein laufen:",
     },
     // Zeilen der Hero-Karte: Daten fließen von App A zu App B. Icons liegen in public/icons.
     demoRows: [
       { from: { icon: "/icons/outlook.svg", name: "Outlook" }, to: { icon: "/icons/hubspot.png", name: "HubSpot" }, label: "Neue Anfrage landet im CRM", minutes: 30 },
       { from: { icon: "/icons/typeform.webp", name: "Typeform" }, to: { icon: "/icons/google-sheets.svg", name: "Google Sheets" }, label: "Briefing landet in der Projektliste", minutes: 25 },
-      { from: { icon: "/icons/clock.svg", name: "Zeiterfassung" }, to: { icon: "/icons/invoice.svg", name: "Rechnung" }, label: "Stunden werden zur Rechnung", minutes: 60 },
+      { from: { icon: "/icons/excel.svg", name: "Excel" }, to: { icon: "/icons/invoice.svg", name: "Rechnung" }, label: "Stunden werden zur Rechnung", minutes: 60 },
       { from: { icon: "/icons/meta.svg", name: "Meta Ads" }, to: { icon: "/icons/pdf.svg", name: "PDF" }, label: "Kunden-Report baut sich selbst", minutes: 90 },
     ] as DemoRow[],
     casesTitle: "Typische Situationen, in denen sich Automatisierung lohnt",
@@ -121,14 +134,14 @@ const T = {
     person: "Intelligent Automation Engineer",
     lead: <>Less time on <Hl>email, Excel and copy-paste</Hl>. More time for your clients and your business.</>,
     demo: {
-      title: "Now runs on its own", example: "Example", back: "back per week", hour: "hr", hours: "hrs", minutes: "min",
+      chaos: "Before: everything by hand", title: "Now runs on its own", ai: "AI", example: "Example", back: "back per week", hour: "hr", hours: "hrs", minutes: "min",
       alt: "Example of workflows that run on their own:",
     },
     // Rows of the hero card: data flows from app A to app B. Icons live in public/icons.
     demoRows: [
       { from: { icon: "/icons/outlook.svg", name: "Outlook" }, to: { icon: "/icons/hubspot.png", name: "HubSpot" }, label: "New inquiry lands in the CRM", minutes: 30 },
       { from: { icon: "/icons/typeform.webp", name: "Typeform" }, to: { icon: "/icons/google-sheets.svg", name: "Google Sheets" }, label: "Brief lands in the project list", minutes: 25 },
-      { from: { icon: "/icons/clock.svg", name: "Time tracking" }, to: { icon: "/icons/invoice.svg", name: "Invoice" }, label: "Hours turn into invoices", minutes: 60 },
+      { from: { icon: "/icons/excel.svg", name: "Excel" }, to: { icon: "/icons/invoice.svg", name: "Invoice" }, label: "Hours turn into invoices", minutes: 60 },
       { from: { icon: "/icons/meta.svg", name: "Meta Ads" }, to: { icon: "/icons/pdf.svg", name: "PDF" }, label: "Client report builds itself", minutes: 90 },
     ] as DemoRow[],
     casesTitle: "Typical situations where automation pays off",
@@ -233,7 +246,7 @@ export default function Home({ lang }: { lang: Lang }) {
                 <span><strong>Furkan Çetin</strong> · {t.person}</span>
               </p>
             </div>
-            <HeroDemo labels={t.demo} rows={t.demoRows} />
+            <HeroDemo labels={t.demo} rows={t.demoRows} chaosIcons={chaosIcons} />
           </div>
         </div>
       </section>
