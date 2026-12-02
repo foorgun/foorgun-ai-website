@@ -2,7 +2,7 @@ import Image from "next/image"
 import Bpmn from "../Bpmn"
 import Check from "../Check"
 import ServiceStack from "../ServiceStack"
-import HeroDemo, { type DemoRow } from "../HeroDemo"
+import HeroCards, { type HeroCard } from "../HeroCards"
 import Shell from "../Shell"
 import Story, { type Chapter } from "../Story"
 import Tools from "../Tools"
@@ -21,17 +21,16 @@ const T = {
     micro: "15 Min · Du bekommst 3 Ideen, die sich bei euch lohnen",
     person: "Intelligent Automation Engineer",
     lead: <>Weniger Zeit mit <Hl>E-Mails, Excel und Copy-Paste</Hl>. Mehr Zeit für deine Kunden und dein Geschäft.</>,
-    demo: {
-      title: "Läuft ab jetzt von allein", example: "Beispiel", back: "pro Woche zurück", hour: "Std", hours: "Std", minutes: "Min",
-      alt: "Beispiel für Abläufe, die von allein laufen:",
-    },
-    // Zeilen der Hero-Karte: Daten fließen von App A zu App B. Icons liegen in public/icons.
-    demoRows: [
-      { from: { icon: "/icons/outlook.svg", name: "Outlook" }, to: { icon: "/icons/hubspot.png", name: "HubSpot" }, label: "Neue Anfrage landet im CRM", minutes: 30 },
-      { from: { icon: "/icons/typeform.webp", name: "Typeform" }, to: { icon: "/icons/google-sheets.svg", name: "Google Sheets" }, label: "Briefing landet in der Projektliste", minutes: 25 },
-      { from: { icon: "/icons/clock.svg", name: "Zeiterfassung" }, to: { icon: "/icons/invoice.svg", name: "Rechnung" }, label: "Stunden werden zur Rechnung", minutes: 60 },
-      { from: { icon: "/icons/meta.svg", name: "Meta Ads" }, to: { icon: "/icons/pdf.svg", name: "PDF" }, label: "Kunden-Report baut sich selbst", minutes: 90 },
-    ] as DemoRow[],
+    // Use-Case-Karten rund um die Headline: bekannte Tools, konkretes Ergebnis.
+    // Mobil werden nur die ersten vier gezeigt. Icons liegen in public/icons.
+    heroCards: [
+      { apps: [{ icon: "/icons/outlook.svg", name: "Outlook" }, { icon: "/icons/hubspot.png", name: "HubSpot" }], label: "Anfrage landet im CRM" },
+      { apps: [{ icon: "/icons/excel.svg", name: "Excel" }, { icon: "/icons/invoice.svg", name: "Rechnung" }], label: "Stunden werden zur Rechnung" },
+      { apps: [{ icon: "/icons/meta.svg", name: "Meta Ads" }, { icon: "/icons/pdf.svg", name: "PDF" }], label: "Kunden-Report baut sich selbst" },
+      { apps: [{ icon: "/icons/gmail.png", name: "Gmail" }], label: "Nachfassen läuft automatisch" },
+      { apps: [{ icon: "/icons/typeform.webp", name: "Typeform" }, { icon: "/icons/google-sheets.svg", name: "Google Sheets" }], label: "Briefing in der Projektliste" },
+      { apps: [{ icon: "/icons/whatsapp.svg", name: "WhatsApp" }, { icon: "/icons/google-calendar.svg", name: "Google Kalender" }], label: "Termin bucht sich selbst" },
+    ] as HeroCard[],
     casesTitle: "Typische Situationen, in denen sich Automatisierung lohnt",
     casesLead: "Vier Beispiele aus dem Büroalltag – besonders für Agenturen und digitale Dienstleister. Jeweils mit Problem und Lösung, damit du siehst, wie das bei dir aussehen könnte.",
     problem: "Das Problem",
@@ -120,17 +119,16 @@ const T = {
     micro: "15 min · You'll get 3 ideas worth automating",
     person: "Intelligent Automation Engineer",
     lead: <>Less time on <Hl>email, Excel and copy-paste</Hl>. More time for your clients and your business.</>,
-    demo: {
-      title: "Now runs on its own", example: "Example", back: "back per week", hour: "hr", hours: "hrs", minutes: "min",
-      alt: "Example of workflows that run on their own:",
-    },
-    // Rows of the hero card: data flows from app A to app B. Icons live in public/icons.
-    demoRows: [
-      { from: { icon: "/icons/outlook.svg", name: "Outlook" }, to: { icon: "/icons/hubspot.png", name: "HubSpot" }, label: "New inquiry lands in the CRM", minutes: 30 },
-      { from: { icon: "/icons/typeform.webp", name: "Typeform" }, to: { icon: "/icons/google-sheets.svg", name: "Google Sheets" }, label: "Brief lands in the project list", minutes: 25 },
-      { from: { icon: "/icons/clock.svg", name: "Time tracking" }, to: { icon: "/icons/invoice.svg", name: "Invoice" }, label: "Hours turn into invoices", minutes: 60 },
-      { from: { icon: "/icons/meta.svg", name: "Meta Ads" }, to: { icon: "/icons/pdf.svg", name: "PDF" }, label: "Client report builds itself", minutes: 90 },
-    ] as DemoRow[],
+    // Use-case cards around the headline: familiar tools, concrete outcome.
+    // Mobile shows only the first four. Icons live in public/icons.
+    heroCards: [
+      { apps: [{ icon: "/icons/outlook.svg", name: "Outlook" }, { icon: "/icons/hubspot.png", name: "HubSpot" }], label: "Inquiry lands in the CRM" },
+      { apps: [{ icon: "/icons/excel.svg", name: "Excel" }, { icon: "/icons/invoice.svg", name: "Invoice" }], label: "Hours turn into invoices" },
+      { apps: [{ icon: "/icons/meta.svg", name: "Meta Ads" }, { icon: "/icons/pdf.svg", name: "PDF" }], label: "Client report builds itself" },
+      { apps: [{ icon: "/icons/gmail.png", name: "Gmail" }], label: "Follow-ups run automatically" },
+      { apps: [{ icon: "/icons/typeform.webp", name: "Typeform" }, { icon: "/icons/google-sheets.svg", name: "Google Sheets" }], label: "Brief lands in the project list" },
+      { apps: [{ icon: "/icons/whatsapp.svg", name: "WhatsApp" }, { icon: "/icons/google-calendar.svg", name: "Google Calendar" }], label: "Appointments book themselves" },
+    ] as HeroCard[],
     casesTitle: "Typical situations where automation pays off",
     casesLead: "Four examples from everyday office work – especially for agencies and digital service providers. Each with the problem and the solution, so you can see what it could look like for you.",
     problem: "The problem",
@@ -219,21 +217,19 @@ export default function Home({ lang }: { lang: Lang }) {
     <Shell lang={lang}>
       <section className="hero hero-home">
         <div className="wrap">
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <h1 className="hero-title">
-                {/* Wörter mit Bindestrich nicht umbrechen ("Copy-Paste") */}
-                {t.title.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="nowrap">{w}</span> : w))}
-              </h1>
-              <p className="lead"><span className="only-wide">{t.sub}</span><span className="only-narrow">{t.subShort}</span></p>
-              <div className="actions"><a className="btn" href={CALL}>{t.cta}</a></div>
-              <p className="hero-micro">{t.micro}</p>
-              <p className="hero-person">
-                <Image src="/about/furkan-portrait.jpg" alt="" width={32} height={32} sizes="32px" />
-                <span><strong>Furkan Çetin</strong> · {t.person}</span>
-              </p>
-            </div>
-            <HeroDemo labels={t.demo} rows={t.demoRows} />
+          <div className="hero-center">
+            <h1 className="hero-title">
+              {/* Wörter mit Bindestrich nicht umbrechen ("Copy-Paste") */}
+              {t.title.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="nowrap">{w}</span> : w))}
+            </h1>
+            <HeroCards cards={t.heroCards} />
+            <p className="lead"><span className="only-wide">{t.sub}</span><span className="only-narrow">{t.subShort}</span></p>
+            <div className="actions"><a className="btn" href={CALL}>{t.cta}</a></div>
+            <p className="hero-micro">{t.micro}</p>
+            <p className="hero-person">
+              <Image src="/about/furkan-portrait.jpg" alt="" width={32} height={32} sizes="32px" />
+              <span><strong>Furkan Çetin</strong> · {t.person}</span>
+            </p>
           </div>
         </div>
       </section>
