@@ -2,7 +2,7 @@ import Image from "next/image"
 import Bpmn from "../Bpmn"
 import Check from "../Check"
 import ServiceStack from "../ServiceStack"
-import HeroDemo, { type DemoRow } from "../HeroDemo"
+import HeroFlow, { type HeroFlowCopy } from "../HeroFlow"
 import Shell from "../Shell"
 import Story, { type Chapter } from "../Story"
 import Tools from "../Tools"
@@ -14,24 +14,21 @@ type Project = { tag: string; before: string; how: string; result: string; link?
 
 const T = {
   de: {
-    title: "Schluss mit Copy-Paste zwischen euren Programmen.",
-    subShort: "Anfragen, Kundendaten und Rechnungen landen von allein am richtigen Ort. Zum Festpreis, live in 14 Tagen.",
-    sub: "Ich verbinde eure Tools so, dass Anfragen, Kundendaten und Rechnungen von allein am richtigen Ort landen. Zum Festpreis, live in 14 Tagen.",
-    cta: "Kostenlosen Zeit-Check buchen",
-    micro: "15 Min · Du bekommst 3 Ideen, die sich bei euch lohnen",
+    title: ["Weniger Bürokratie.", "Mehr Umsatz.", "Mehr Wachstum."],
+    cta: "Lass uns dein Potenzial entdecken",
+    cta2: "Entdecke, was sich verändern lässt",
+    micro: "Kostenloses 15-Minuten-Gespräch · Unverbindlich · Persönlich",
     person: "Intelligent Automation Engineer",
-    lead: <>Weniger Zeit mit <Hl>E-Mails, Excel und Copy-Paste</Hl>. Mehr Zeit für deine Kunden und dein Geschäft.</>,
-    demo: {
-      title: "Läuft ab jetzt von allein", example: "Beispiel", back: "pro Woche zurück", hour: "Std", hours: "Std", minutes: "Min",
-      alt: "Beispiel für Abläufe, die von allein laufen:",
-    },
-    // Zeilen der Hero-Karte: Daten fließen von App A zu App B. Icons liegen in public/icons.
-    demoRows: [
-      { from: { icon: "/icons/outlook.svg", name: "Outlook" }, to: { icon: "/icons/hubspot.png", name: "HubSpot" }, label: "Neue Anfrage landet im CRM", minutes: 30 },
-      { from: { icon: "/icons/typeform.webp", name: "Typeform" }, to: { icon: "/icons/google-sheets.svg", name: "Google Sheets" }, label: "Briefing landet in der Projektliste", minutes: 25 },
-      { from: { icon: "/icons/clock.svg", name: "Zeiterfassung" }, to: { icon: "/icons/invoice.svg", name: "Rechnung" }, label: "Stunden werden zur Rechnung", minutes: 60 },
-      { from: { icon: "/icons/meta.svg", name: "Meta Ads" }, to: { icon: "/icons/pdf.svg", name: "PDF" }, label: "Kunden-Report baut sich selbst", minutes: 90 },
-    ] as DemoRow[],
+    // Hero-Visual: Schaltbild – dein Betrieb ohne und mit foorgun.ai.
+    flow: {
+      stateOff: "ohne foorgun.ai",
+      stateOn: "mit foorgun.ai",
+      toggle: "Beispiel umschalten – ohne oder mit foorgun.ai",
+      inputs: ["Anfragen", "Kundendaten", "Rechnungen"],
+      offOut: ["Copy-Paste", "Geht verloren", "Überstunden"],
+      onOut: ["Alles verbunden", "Mehr Aufträge", "Mehr Freiraum"],
+      a11y: "Ohne foorgun.ai landen Anfragen, Kundendaten und Rechnungen im Copy-Paste, gehen verloren und kosten Überstunden. Mit foorgun.ai sind deine Tools verbunden – alles läuft von allein an den richtigen Ort, für mehr Aufträge und mehr Freiraum.",
+    } as HeroFlowCopy,
     casesTitle: "Typische Situationen, in denen sich Automatisierung lohnt",
     casesLead: "Vier Beispiele aus dem Büroalltag – besonders für Agenturen und digitale Dienstleister. Jeweils mit Problem und Lösung, damit du siehst, wie das bei dir aussehen könnte.",
     problem: "Das Problem",
@@ -113,24 +110,21 @@ const T = {
     ctaText: "In 15 Minuten gehen wir durch, wie du heute arbeitest. Du bekommst eine ehrliche Einschätzung, was sich lohnt – auch wenn das Ergebnis ist, dass du mich nicht brauchst. Du brauchst keine Vorbereitung und keine technischen Vorkenntnisse.",
   },
   en: {
-    title: "Stop copy-pasting between your tools.",
-    subShort: "Inquiries, client data and invoices land in the right place on their own. Fixed price, live in 14 days.",
-    sub: "I connect your tools so inquiries, client data and invoices land in the right place on their own. Fixed price, live in 14 days.",
-    cta: "Book a free time check",
-    micro: "15 min · You'll get 3 ideas worth automating",
+    title: ["Less busywork.", "More revenue.", "More room to grow."],
+    cta: "Let's find your potential",
+    cta2: "See what changes",
+    micro: "Free 15-minute call · No commitment · Personal consultation",
     person: "Intelligent Automation Engineer",
-    lead: <>Less time on <Hl>email, Excel and copy-paste</Hl>. More time for your clients and your business.</>,
-    demo: {
-      title: "Now runs on its own", example: "Example", back: "back per week", hour: "hr", hours: "hrs", minutes: "min",
-      alt: "Example of workflows that run on their own:",
-    },
-    // Rows of the hero card: data flows from app A to app B. Icons live in public/icons.
-    demoRows: [
-      { from: { icon: "/icons/outlook.svg", name: "Outlook" }, to: { icon: "/icons/hubspot.png", name: "HubSpot" }, label: "New inquiry lands in the CRM", minutes: 30 },
-      { from: { icon: "/icons/typeform.webp", name: "Typeform" }, to: { icon: "/icons/google-sheets.svg", name: "Google Sheets" }, label: "Brief lands in the project list", minutes: 25 },
-      { from: { icon: "/icons/clock.svg", name: "Time tracking" }, to: { icon: "/icons/invoice.svg", name: "Invoice" }, label: "Hours turn into invoices", minutes: 60 },
-      { from: { icon: "/icons/meta.svg", name: "Meta Ads" }, to: { icon: "/icons/pdf.svg", name: "PDF" }, label: "Client report builds itself", minutes: 90 },
-    ] as DemoRow[],
+    // Hero visual: circuit board – your business without and with foorgun.ai.
+    flow: {
+      stateOff: "without foorgun.ai",
+      stateOn: "with foorgun.ai",
+      toggle: "Switch the example – without or with foorgun.ai",
+      inputs: ["Inquiries", "Client data", "Invoices"],
+      offOut: ["Copy-paste", "Slips through", "Late nights"],
+      onOut: ["All connected", "More orders", "Room to grow"],
+      a11y: "Without foorgun.ai, inquiries, client data and invoices end up in copy-paste, slip through the cracks and cost late nights. With foorgun.ai your tools are connected – everything flows to the right place on its own, for more orders and more room to grow.",
+    } as HeroFlowCopy,
     casesTitle: "Typical situations where automation pays off",
     casesLead: "Four examples from everyday office work – especially for agencies and digital service providers. Each with the problem and the solution, so you can see what it could look like for you.",
     problem: "The problem",
@@ -217,23 +211,30 @@ export default function Home({ lang }: { lang: Lang }) {
   const t = T[lang]
   return (
     <Shell lang={lang}>
-      <section className="hero hero-home">
-        <div className="wrap">
-          <div className="hero-grid">
-            <div className="hero-copy">
+      {/* Hero: Ergebnis zuerst (Headline, CTA), darunter der Vergleich von
+          Routinebelastung und gewonnener Zeit. Dunkles Band aus den Dark-Tokens
+          der Seite, damit der Hero sich abhebt, ohne die Marke zu verlassen. */}
+      <section className="hero hero-flow">
+        <div className="hf-band">
+          <div className="wrap">
+            <div className="hf-intro">
+              {/* Pro Satz eine Zeile – der Umbruch soll nicht vom Zufall abhängen. */}
               <h1 className="hero-title">
-                {/* Wörter mit Bindestrich nicht umbrechen ("Copy-Paste") */}
-                {t.title.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="nowrap">{w}</span> : w))}
+                {t.title.map((line, i) => (
+                  <span key={line} className={i === t.title.length - 1 ? "hl" : undefined}>{line}</span>
+                ))}
               </h1>
-              <p className="lead"><span className="only-wide">{t.sub}</span><span className="only-narrow">{t.subShort}</span></p>
-              <div className="actions"><a className="btn" href={CALL}>{t.cta}</a></div>
+              <div className="actions">
+                <a className="btn" href={CALL}>{t.cta}</a>
+                <a className="hero-link" href="#beispiele">{t.cta2}</a>
+              </div>
               <p className="hero-micro">{t.micro}</p>
               <p className="hero-person">
                 <Image src="/about/furkan-portrait.jpg" alt="" width={32} height={32} sizes="32px" />
                 <span><strong>Furkan Çetin</strong> · {t.person}</span>
               </p>
             </div>
-            <HeroDemo labels={t.demo} rows={t.demoRows} />
+            <HeroFlow t={t.flow} />
           </div>
         </div>
       </section>

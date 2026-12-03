@@ -574,110 +574,211 @@ body.v3-body { overflow-x: clip; }
 .v3 .cert-verify { margin-top: 6px; font-size: .9rem; font-weight: 600; color: var(--signal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 
-/* Startseiten-Hero: Text links, animierte Beispiel-Karte rechts */
+/* ------------------------------------------------------------------------
+   Startseiten-Hero: dunkles Band mit Ergebnis-Headline und einem
+   Vorher/Nachher-Bild für weniger Routine und mehr Zeit fürs Geschäft.
+
+   Das Band benutzt die Dark-Tokens der Seite (--dark, --on-dark). Orange und
+   Grün sind für dunkle Flächen aufgehellt (--hf-accent, --hf-ok), damit der
+   Text den Kontrast hält; es sind dieselben Marken-Farben, nur heller.
+   ------------------------------------------------------------------------ */
 .v3 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.v3 .hero-home .hero-grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; align-items: center; }
-.v3 .hero-home h1.hero-title { font-size: clamp(2.3rem, 3.9vw, 3.5rem); max-width: 16ch; }
-.v3 .hero-home .lead { max-width: 40ch; }
-.v3 .hero-title .nowrap { white-space: nowrap; }
-.v3 .hero-micro { margin-top: 12px; font-size: .88rem; color: var(--muted); }
-.v3 .hero-person { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: .88rem; color: var(--muted); }
-.v3 .hero-person img { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--surface-2); border: 1.5px solid var(--line); }
-.v3 .hero-person strong { color: var(--ink); font-weight: 600; }
 
-/* Hero-Karte "Läuft ab jetzt von allein" */
-.v3 .hero-card-wrap { padding: 0 10px 10px 0; }
-.v3 .hero-demo {
-  --ok: #1A7F4B;
-  --idle: #8B887F;
-  --bounce: cubic-bezier(.34, 1.56, .64, 1);
-  background: var(--surface); border: 1.5px solid var(--ink); border-radius: 14px; padding: 20px 22px 8px;
-  box-shadow: 8px 8px 0 var(--signal);
+.v3 .hero-flow { padding: 14px 24px 0; }
+.v3 .hf-band {
+  --hf-bg: #121212;
+  --hf-surface: #1C1C1C;
+  --hf-surface-2: #242424;
+  --hf-line: hsla(43, 26%, 95%, .13);
+  --hf-line-strong: hsla(43, 26%, 95%, .24);
+  --hf-faint: hsla(43, 26%, 95%, .45);
+  --hf-accent: #E8622C; /* --signal, aufgehellt für dunkle Flächen */
+  --hf-ok: #4FC88C; /* --ok, aufgehellt */
+  --hf-ok-text: #8FE3B6;
+  position: relative;
+  isolation: isolate;
+  /* Das Band ist genau so breit wie die Karten der folgenden Abschnitte:
+     .wrap (1120) minus deren 24px Innenabstand. Die 24px Außenabstand kommen
+     von .hero-flow, damit die Kanten auf allen Breiten deckungsgleich sind. */
+  max-width: calc(var(--wrap) - 48px);
+  margin: 0 auto;
+  padding: 58px 0 54px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--hf-bg);
+  color: var(--on-dark);
 }
-.v3 .hd-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .82rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
-.v3 .hd-example { font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
-.v3 .hd-sum { display: block; margin-top: 10px; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
-.v3 .hd-num { display: block; height: 2.6rem; font-family: var(--display); font-weight: 700; font-size: 2.3rem; line-height: 1.15; letter-spacing: -.03em; color: var(--ok); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.v3 .hd-sumtext { display: block; font-size: .95rem; color: var(--muted); }
-
-.v3 .hd-rows { list-style: none; margin: 0; padding: 0; }
-.v3 .hd-rows li { display: flex; align-items: center; gap: 12px; height: 62px; border-bottom: 1px solid var(--line); }
-.v3 .hd-rows li:last-child { border-bottom: 0; }
-.v3 .hd-chain { flex: none; display: flex; align-items: center; }
-.v3 .hd-app { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); transition: border-color .3s ease, transform .3s ease; }
-.v3 .hd-app img { display: block; width: 18px; height: 18px; object-fit: contain; }
-.v3 .hd-line { position: relative; width: 40px; height: 2px; margin: 0 4px; }
-.v3 .hd-line::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 7px); }
-.v3 .hd-line::after { content: ""; position: absolute; inset: 0; background: var(--signal); transform: scaleX(0); transform-origin: left center; transition: transform .35s ease; }
-.v3 .hd-dot { position: absolute; top: 50%; left: 0; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px var(--surface); opacity: 0; }
-.v3 .hd-label { flex: 1; min-width: 0; font-size: .92rem; line-height: 1.3; color: var(--idle); transition: color .35s ease; }
-.v3 .hd-ok { position: relative; flex: none; width: 22px; height: 22px; }
-.v3 .hd-ok::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed var(--line); }
-.v3 .hd-check { position: relative; display: block; transform: scale(0); transition: transform .25s ease; }
-.v3 .hd-check circle { fill: var(--ok); }
-.v3 .hd-check path { stroke: #fff; }
-.v3 .hd-gain { position: absolute; right: 0; bottom: 100%; font-size: .8rem; font-weight: 700; color: var(--ok); white-space: nowrap; opacity: 0; pointer-events: none; }
-
-/* Zeile läuft: Punkt wandert, Linie füllt sich dahinter */
-.v3 .hd-rows li.go .hd-dot { animation: hd-run .7s ease-in-out forwards; }
-.v3 .hd-rows li.go .hd-line::after { transform: scaleX(1); transition: transform .7s ease-in-out; }
-/* Zeile fertig */
-.v3 .hd-rows li.done .hd-line::after { transform: scaleX(1); }
-.v3 .hd-rows li.done .hd-to { border-color: var(--ink); animation: hd-bump .45s var(--bounce); }
-.v3 .hd-rows li.done .hd-label { color: var(--ink); }
-.v3 .hd-rows li.done .hd-check { transform: scale(1); transition: transform .5s var(--bounce); }
-.v3 .hd-rows li.done .hd-gain { animation: hd-rise 1.1s ease-out .1s both; }
-.v3 .hero-demo.is-paused * { animation-play-state: paused !important; }
-
-@keyframes hd-run {
-  0% { left: 0; opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { left: calc(100% - 8px); opacity: 0; }
+/* Zwei sehr weiche Lichtquellen – kein Gradient-Gewitter. */
+.v3 .hf-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(58% 44% at 50% -8%, rgba(232, 98, 44, .16), transparent 70%),
+    radial-gradient(42% 38% at 86% 106%, hsla(43, 26%, 95%, .055), transparent 72%);
 }
-@keyframes hd-bump { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
-@keyframes hd-rise { 0% { opacity: 0; transform: translateY(4px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18px); } }
 
-@media (max-width: 960px) {
-  .v3 .hero-home .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-  .v3 .hero-card-wrap { max-width: 480px; }
+/* Einleitung: Headline, Subline, CTA, Vertrauenszeile */
+.v3 .hf-intro { max-width: 46rem; margin: 0 auto; text-align: center; }
+/* Die Headline trägt den Hero allein – entsprechend groß, ohne Subline.
+   Jeder Satz steht in einer eigenen Zeile (span), der letzte in Signalfarbe. */
+.v3 .hero-flow h1.hero-title { font-size: clamp(2.2rem, 6.4vw, 4.4rem); max-width: none; margin-inline: auto; line-height: 1.02; }
+.v3 .hero-flow h1.hero-title span { display: block; }
+.v3 .hero-flow .hl { color: var(--hf-accent); }
+.v3 .hero-flow .actions { justify-content: center; margin-top: 34px; }
+.v3 .hero-flow .btn { background: var(--on-dark); border-color: var(--on-dark); color: var(--ink); }
+.v3 .hero-flow .btn:hover { background: var(--hf-accent); border-color: var(--hf-accent); color: #150A05; }
+.v3 .hero-flow .hero-link { align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 2px 0; font-weight: 600; font-size: .98rem; color: var(--on-dark); text-decoration: none; border-bottom: 1px solid var(--hf-line-strong); transition: color .2s ease, border-color .2s ease; }
+.v3 .hero-flow .hero-link::after { content: "\2193"; font-size: 1.05em; line-height: 1; }
+.v3 .hero-flow .hero-link:hover { color: var(--hf-accent); border-color: var(--hf-accent); }
+.v3 .hero-flow :focus-visible { outline-color: var(--hf-accent); }
+.v3 .hero-flow .hero-micro { margin-top: 14px; font-size: .88rem; color: var(--on-dark-mid); }
+.v3 .hero-flow .hero-person { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 22px; font-size: .88rem; color: var(--on-dark-mid); }
+.v3 .hero-flow .hero-person img { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--hf-surface-2); border: 1.5px solid var(--hf-line-strong); }
+.v3 .hero-flow .hero-person strong { color: var(--on-dark); font-weight: 600; }
+
+/* ---- Visual: Schaltbild – dein Betrieb ohne und mit foorgun.ai ----
+   Links drei Eingänge, in der Mitte das foorgun-Zeichen, rechts die Folgen.
+   "ohne": gestrichelte Drähte, leicht verrutschte Karten, Logo ausgegraut,
+   schraffierter Grund, rechts Copy-Paste & Co. "mit": alles richtet sich aus,
+   die Drähte schließen sich, orange Impulse fließen rein und grüne raus,
+   rechts stehen die Gegenstücke. data-on schaltet den Zustand; jede einzelne
+   Eigenschaft geht weich über, nichts springt. */
+.v3 .hf { margin: 34px auto 0; max-width: 400px; }
+
+/* Kippschalter über dem Bild: benennt den Zustand, wechselt von allein –
+   und lässt sich anklicken. Ab dem ersten Klick steuert der Besucher. */
+.v3 .hf-sw { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; margin: 0 auto 12px; padding: 6px 10px; font: inherit; color: inherit; background: none; border: 0; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.v3 .hf-sw-pill { position: relative; flex: none; width: 34px; height: 20px; border-radius: 999px; background: var(--hf-surface-2); border: 1px solid var(--hf-line-strong); transition: background .22s ease, border-color .22s ease; }
+.v3 .hf-sw-pill i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--hf-faint); transition: transform .3s cubic-bezier(.2, .92, .28, 1.18), background .22s ease; }
+.v3 .hf-sw:hover .hf-sw-pill { border-color: var(--on-dark-mid); }
+.v3 .hf-sw:active .hf-sw-pill i { width: 17px; }
+.v3 .hf[data-on="true"] .hf-sw-pill { background: rgba(79, 200, 140, .22); border-color: var(--hf-ok); }
+.v3 .hf[data-on="true"] .hf-sw-pill i { transform: translateX(14px); background: var(--hf-ok); }
+.v3 .hf[data-on="true"] .hf-sw:active .hf-sw-pill i { transform: translateX(11px); }
+.v3 .hf-sw-text { display: grid; font-size: .92rem; font-weight: 600; }
+.v3 .hf-sw-text span { grid-area: 1 / 1; justify-self: start; white-space: nowrap; transition: opacity .24s ease; }
+.v3 .hf-sw-off { color: var(--on-dark-mid); }
+.v3 .hf-sw-on { color: var(--hf-ok-text); opacity: 0; }
+.v3 .hf[data-on="true"] .hf-sw-off { opacity: 0; }
+.v3 .hf[data-on="true"] .hf-sw-on { opacity: 1; }
+
+/* Die Platine: Hintergrundmuster wechselt von Schraffur zu Punktraster */
+.v3 .hf-board { position: relative; height: 300px; }
+.v3 .hf-board::before, .v3 .hf-board::after { content: ""; position: absolute; inset: -12px -8px; border-radius: 18px; pointer-events: none; transition: opacity .5s ease; }
+.v3 .hf-board::before { background: repeating-linear-gradient(45deg, hsla(43, 26%, 95%, .045) 0 1px, transparent 1px 9px); }
+.v3 .hf-board::after { background: radial-gradient(hsla(152, 52%, 62%, .18) 1px, transparent 1.6px); background-size: 16px 16px; opacity: 0; }
+.v3 .hf[data-on="true"] .hf-board::before { opacity: 0; }
+.v3 .hf[data-on="true"] .hf-board::after { opacity: 1; }
+
+/* Drähte: gestrichelt und matt – beim Einschalten wachsen die Striche zusammen.
+   pathLength=100 normiert die Pfade, daher sind alle Dash-Werte Prozent. */
+.v3 .hf-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.v3 .hf-wire { fill: none; stroke: var(--hf-faint); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2.5 4.5; opacity: .75; transition: stroke .5s ease, stroke-dasharray .6s cubic-bezier(.33, .9, .3, 1), opacity .5s ease; }
+.v3 .hf[data-on="true"] .hf-wire { stroke: var(--hf-line-strong); stroke-dasharray: 7 0; opacity: 1; }
+
+/* Impulse: kurze leuchtende Segmente, die über die Drähte laufen – orange in
+   die Mitte hinein, grün wieder hinaus. Die Gruppe blendet beim Umschalten ein
+   und aus, das einzelne Segment blendet an beiden Enden seines Laufs weich auf
+   und ab – so entsteht kein harter Ansatz an Karte und Logo. Negative Delays,
+   damit beim Einschalten schon alle mitten im Lauf sind. */
+.v3 .hf-pulses { opacity: 0; transition: opacity .45s ease; }
+.v3 .hf[data-on="true"] .hf-pulses { opacity: 1; }
+.v3 .hf-pulse { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 13 87; animation: hf-run 3.2s cubic-bezier(.45, .02, .55, .98) infinite; }
+.v3 .hf-pulse.is-in { stroke: var(--hf-accent); animation-delay: calc(var(--i) * -1.07s); }
+.v3 .hf-pulse.is-out { stroke: var(--hf-ok); animation-delay: calc(var(--i) * -1.07s - 1.6s); }
+@keyframes hf-run {
+  0% { stroke-dashoffset: 113; opacity: 0; }
+  14% { opacity: .95; }
+  82% { opacity: .95; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
 }
-/* Handy (v. a. Instagram-Browser mit wenig Höhe): Headline, dann die kompakte
-   Karte, dann kurzer Text und Button, alles auf dem ersten Bildschirm.
-   Die Vertrauenszeile steht darunter. */
-.v3 .only-narrow { display: none; }
+
+/* Karten: feste Breite, damit die Drahtenden immer an der Kante ankommen.
+   Im "ohne"-Zustand hängen sie leicht schief (--r), beim Einschalten
+   richten sie sich mit einem weichen Überschwinger aus. */
+.v3 .hf-chip { position: absolute; top: var(--y); width: 33%; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 6px; border-radius: 11px; background: var(--hf-surface); border: 1px solid var(--hf-line); box-shadow: 0 8px 22px rgba(0, 0, 0, .32); font-size: .75rem; font-weight: 600; line-height: 1.2; text-align: center; color: var(--on-dark-mid); transform: translateY(-50%) rotate(var(--r)); transition: transform .55s cubic-bezier(.22, 1.2, .36, 1), color .45s ease, border-color .45s ease; transition-delay: calc(var(--i) * 70ms); }
+.v3 .hf-chip.is-in { left: 0; }
+.v3 .hf-chip.is-out { right: 0; }
+.v3 .hf-chip svg { flex: none; opacity: .8; transition: color .4s ease; }
+.v3 .hf[data-on="true"] .hf-chip { transform: translateY(-50%) rotate(0deg); border-color: var(--hf-line-strong); color: var(--on-dark); }
+.v3 .hf[data-on="true"] .hf-chip.is-in svg { color: var(--hf-accent); }
+.v3 .hf[data-on="true"] .hf-chip.is-out svg { color: var(--hf-ok-text); }
+
+/* Rechte Karten: Beschriftung blendet zwischen Problem und Ergebnis um */
+.v3 .hf-swap { display: grid; }
+.v3 .hf-swap > span { grid-area: 1 / 1; justify-self: center; transition: opacity .32s ease, transform .4s cubic-bezier(.3, .9, .3, 1); transition-delay: calc(var(--i) * 70ms); }
+.v3 .hf-swap-on { opacity: 0; transform: translateY(5px); }
+.v3 .hf[data-on="true"] .hf-swap-off { opacity: 0; transform: translateY(-5px); }
+.v3 .hf[data-on="true"] .hf-swap-on { opacity: 1; transform: none; }
+
+/* Die Mitte: das foorgun-Zeichen – ausgegraut, bis es übernimmt */
+.v3 .hf-hub { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; transform: translate(-50%, -50%); border-radius: 16px; overflow: hidden; background: var(--hf-bg); border: 1px solid var(--hf-line-strong); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); filter: grayscale(1) brightness(.72); transition: filter .55s ease .1s, border-color .5s ease .1s, box-shadow .5s ease .1s; }
+.v3 .hf-hub img { display: block; width: 100%; height: 100%; }
+.v3 .hf[data-on="true"] .hf-hub { filter: none; border-color: rgba(232, 98, 44, .55); animation: hf-breathe 4s ease-in-out .6s infinite; }
+@keyframes hf-breathe { 0%, 100% { box-shadow: 0 10px 30px rgba(232, 98, 44, .18); } 50% { box-shadow: 0 10px 38px rgba(232, 98, 44, .34); } }
+
+/* Außerhalb des Viewports steht alles still */
+.v3 .hf[data-run="false"] .hf-pulse, .v3 .hf[data-run="false"] .hf-hub { animation-play-state: paused; }
+
+/* Desktop: Text links, Visual rechts – damit der ganze Hero in einen Blick passt */
+@media (min-width: 1024px) {
+  .v3 .hf-band { padding: 48px 0 48px; }
+  /* Textspalte breiter: die Headline soll Raum bekommen, und die langen
+     deutschen CTA-Labels sollen nebeneinander passen. */
+  .v3 .hf-band .wrap { display: grid; grid-template-columns: 1.22fr .78fr; gap: 28px; align-items: center; }
+  .v3 .hf-intro { max-width: none; margin: 0; text-align: left; }
+  /* Obergrenze so gewählt, dass die längste Zeile die Textspalte gerade füllt */
+  .v3 .hero-flow h1.hero-title { font-size: clamp(2.6rem, 5.4vw, 4rem); margin-inline: 0; }
+  .v3 .hero-flow .actions { margin-top: 30px; gap: 20px; justify-content: flex-start; }
+  /* etwas kompaktere Buttons, damit die langen deutschen Labels in eine Zeile passen */
+  .v3 .hero-flow .actions .btn { padding: 12px 20px; font-size: .98rem; white-space: nowrap; }
+  .v3 .hero-flow .hero-link { white-space: nowrap; }
+  .v3 .hero-flow .hero-person { margin-top: 20px; justify-content: flex-start; }
+  .v3 .hf { margin: 0; width: 100%; justify-self: center; }
+  .v3 .hf-board { height: 330px; }
+}
+
+/* prefers-reduced-motion: ruhiges Standbild im "mit"-Zustand –
+   die Komponente setzt data-on fest auf true, hier stehen nur die Läufe still */
+.v3 .hf-static *, .v3 .hf-static *::before, .v3 .hf-static *::after { animation: none !important; transition: none !important; }
+.v3 .hf-static .hf-pulse { opacity: 1; stroke-dashoffset: 55; }
+
+/* Handy und kleines Tablet.
+   Reihenfolge anders als am Desktop: Anspruch, dann das Bild, dann die
+   Aktion. Wer über einen Link aus Instagram kommt, landet im In-App-Browser
+   mit rund 660 px nutzbarer Höhe – dort sollen Headline, Schaubild und
+   Button zusammen in den ersten Blick passen, ohne zu scrollen.
+   display: contents löst nur den Textblock auf, die Kinder ordnen sich
+   per order im .wrap neu; geerbte Eigenschaften wie die Zentrierung bleiben. */
 @media (max-width: 760px) {
-  .v3 .only-wide { display: none; }
-  .v3 .only-narrow { display: inline; }
-  .v3 .hero-home { padding: 22px 0 48px; }
-  .v3 .hero-home .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .v3 .hero-copy { display: contents; }
-  .v3 .hero-home h1.hero-title { order: 0; font-size: 1.95rem; max-width: none; }
-  .v3 .hero-home .hero-card-wrap { order: 1; margin-top: 16px; width: 100%; padding: 0 6px 6px 0; }
-  .v3 .hero-home .lead { order: 2; margin-top: 14px; font-size: 1rem; line-height: 1.4; max-width: none; }
-  .v3 .hero-home .actions { order: 3; margin-top: 14px; }
-  .v3 .hero-home .actions .btn { flex: 1; text-align: center; }
-  .v3 .hero-micro { order: 4; margin-top: 8px; }
-  .v3 .hero-person { order: 5; margin-top: 22px; }
+  .v3 .hero-flow { padding: 0; }
+  .v3 .hf-band { max-width: none; margin: 0; padding: 22px 0 28px; border-radius: 0; }
+  .v3 .hf-band .wrap { display: flex; flex-direction: column; }
+  .v3 .hf-intro { display: contents; }
+  .v3 .hero-flow h1.hero-title { order: 1; font-size: clamp(1.7rem, 8.6vw, 2.6rem); max-width: none; }
+  /* margin-inline: auto würde das Schaubild im Flex-Container auf Inhaltsbreite
+     schrumpfen lassen – es soll die volle Spaltenbreite behalten. */
+  .v3 .hf { order: 2; width: 100%; margin: 16px 0 0; }
+  .v3 .hero-flow .actions { order: 3; margin-top: 18px; gap: 12px; flex-direction: column; align-items: center; }
+  .v3 .hero-flow .actions .btn { width: 100%; text-align: center; }
+  .v3 .hero-flow .hero-micro { order: 4; margin-top: 8px; font-size: .74rem; }
+  .v3 .hero-flow .hero-person { order: 5; margin-top: 12px; font-size: .82rem; }
+  .v3 .hero-flow .hero-person img { width: 28px; height: 28px; }
 
-  /* kompakte Karte */
-  .v3 .hero-demo { padding: 11px 14px 2px; box-shadow: 5px 5px 0 var(--signal); }
-  .v3 .hd-head { font-size: .72rem; }
-  .v3 .hd-sum { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; padding-bottom: 8px; }
-  .v3 .hd-num { height: 2rem; font-size: 1.65rem; line-height: 2rem; }
-  .v3 .hd-sumtext { font-size: .85rem; }
-  .v3 .hd-rows li { gap: 9px; height: 40px; }
-  .v3 .hd-app { width: 24px; height: 24px; border-radius: 7px; }
-  .v3 .hd-app img { width: 14px; height: 14px; }
-  .v3 .hd-line { width: 18px; margin: 0 3px; }
-  .v3 .hd-dot { width: 6px; height: 6px; margin-top: -3px; }
-  .v3 .hd-label { font-size: .82rem; line-height: 1.2; }
-  .v3 .hd-ok, .v3 .hd-check { width: 18px; height: 18px; }
-  .v3 .hd-gain { font-size: .72rem; }
+  /* Kompakteres Schaubild, damit es mit in den ersten Blick passt */
+  .v3 .hf-board { height: 236px; }
+  .v3 .hf-board::before, .v3 .hf-board::after { inset: -8px -6px; }
+  .v3 .hf-chip { width: 35%; font-size: .72rem; min-height: 36px; padding: 4px 6px; }
+  .v3 .hf-hub { width: 50px; height: 50px; border-radius: 13px; }
+  /* Schalter mit vollwertiger Tippfläche */
+  .v3 .hf-sw { margin-bottom: 6px; padding: 11px 12px; }
+  .v3 .hf-sw-text { font-size: .86rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .v3 .hero-demo, .v3 .hero-demo *, .v3 .hero-demo *::before, .v3 .hero-demo *::after { transition: none !important; animation: none !important; }
-  .v3 .hd-dot, .v3 .hd-gain { display: none; }
+/* Sehr schmale Geräte: lange deutsche Komposita dürfen trennen */
+@media (max-width: 380px) {
+  .v3 .hero-flow h1.hero-title { hyphens: auto; }
 }
 
 /* Leistungen als gestapelte Karten (ServiceStack): jede Karte bleibt oben
