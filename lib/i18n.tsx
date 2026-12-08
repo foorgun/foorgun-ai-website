@@ -311,21 +311,30 @@ export const translations: Record<Lang, Translations> = {
             },
           ],
         },
-        // RECHTLICH PRÜFEN (Abschnitt 6, EN): Webanalyse mit Umami Cloud – vor Livegang gegenlesen.
+        // RECHTLICH PRÜFEN (Abschnitt 6, EN): Umami selbst gehostet (Hostinger, Frankfurt) – vor Livegang gegenlesen.
+        // Offen: Formulierung zu § 25 Abs. 2 TDDDG.
         {
           title: "6. Web Analytics with Umami",
           blocks: [
             {
               paragraphs: [
-                "This website uses Umami Cloud, a web analytics service provided by Umami Software, Inc. It helps us understand how visitors use our website (for example, which pages are viewed and how visitors find us) so we can improve its content and usability.",
-                "Umami does not use cookies and does not store any identifiers on your device. Visitors are not tracked across websites. To group page views into visits, a pseudonymous identifier is calculated from the IP address, the browser identifier (user agent) and a random value that changes regularly. The IP address is only processed briefly for this purpose and is not stored in the analytics data.",
-                "The following data is collected: the page visited (including campaign parameters in the URL, such as utm_source), the referring website (referrer), the time of access, general information about your device (browser, operating system, device type, screen size, browser language) and the country or region, derived from the IP address. We also record certain interactions on the website, such as clicks on appointment booking buttons or contact links, starting and completing the AI check, and switching the language. No form entries, names or contact details are transmitted. The data is only evaluated in aggregated form.",
-                "Processing is based on our legitimate interest in the statistical analysis of how our website is used in order to improve it (Art. 6(1)(f) GDPR).",
-                "The analytics data is stored in Umami’s EU data region and deleted after six months at the latest. Umami may process data outside the EU for delivery (CDN), security and support.",
-                "You can object to this processing by enabling the “Do Not Track” setting in your browser; our website respects it. You can also block the script with a content blocker.",
-                "Further information on data protection at Umami is available at:",
+                "This website uses Umami, an open-source web analytics software. We run Umami ourselves on our own server at stats.foorgun.ai; the data is not passed on to the makers of Umami or to any other analytics provider. It helps us understand how visitors use our website (for example, which pages are viewed and how visitors find us) so we can improve its content and usability.",
+                "Umami does not use cookies and does not store any identifiers on your device. Visitors are not tracked across websites. To group page views into visits, a pseudonymous identifier (hash) is calculated from the IP address, the browser identifier (user agent) and a random value that changes regularly. The IP address is only processed briefly for this purpose and is not stored.",
+                "The following data is collected: the page visited (including campaign parameters in the URL, such as utm_source), the referring website (referrer), the time of access, general information about your device (browser, operating system, device type, screen size, browser language) and the country or region, derived from the IP address on our server. We also record certain interactions on the website, such as clicks on appointment booking buttons or contact links, starting and completing the AI check, and switching the language. No form entries, names or contact details are transmitted. Session recordings (session replay) and heatmaps are disabled. The data is only evaluated in aggregated form.",
+                "The analytics script is delivered directly from our server stats.foorgun.ai; no external content delivery network (CDN) is used. The server and the database are located in a data centre in Frankfurt am Main, Germany. The server is hosted by:",
               ],
-              link: { label: "https://umami.is/privacy", href: "https://umami.is/privacy" },
+              lines: ["Hostinger International Ltd.", "61 Lordou Vironos str., 6023 Larnaca, Cyprus"],
+            },
+            {
+              paragraphs: [
+                "Hostinger processes the data on our behalf as a processor (Art. 28 GDPR).",
+                "We use the Coolify Cloud service provided by coolLabs Technologies Bt. (Hungary) to set up, update and maintain the server; coolLabs also acts as our processor under Art. 28 GDPR. No analytics data is stored there; however, the service has administrative access to the server, so access to the data stored on it cannot be ruled out.",
+                "Processing is based on our legitimate interest in the statistical analysis of how our website is used in order to improve it (Art. 6(1)(f) GDPR). As Umami does not store any information on your device, no consent is required under the German Telecommunications Digital Services Data Protection Act (§ 25(2) TDDDG).",
+                "The data is stored in pseudonymised form and is not intended to be linked to individual persons. It is deleted once it is no longer needed for analysing website usage.",
+                "You can object to this processing by enabling the “Do Not Track” setting in your browser; our website respects it. You can also block the script with a content blocker.",
+                "Further information on data protection at Hostinger is available at:",
+              ],
+              link: { label: "https://www.hostinger.com/legal/privacy-policy", href: "https://www.hostinger.com/legal/privacy-policy" },
             },
           ],
         },
@@ -617,21 +626,30 @@ export const translations: Record<Lang, Translations> = {
             },
           ],
         },
-        // RECHTLICH PRÜFEN (Abschnitt 6, DE): Webanalyse mit Umami Cloud – vor Livegang gegenlesen.
+        // RECHTLICH PRÜFEN (Abschnitt 6, DE): Umami selbst gehostet (Hostinger, Frankfurt) – vor Livegang gegenlesen.
+        // Offen: Formulierung zu § 25 Abs. 2 TDDDG.
         {
           title: "6. Webanalyse mit Umami",
           blocks: [
             {
               paragraphs: [
-                "Diese Website nutzt Umami Cloud, einen Webanalysedienst der Umami Software, Inc. Damit können wir nachvollziehen, wie Besucher unsere Website nutzen (z. B. welche Seiten aufgerufen werden und über welche Wege Besucher zu uns finden), und Inhalte sowie Bedienbarkeit verbessern.",
-                "Umami verwendet keine Cookies und speichert keine Kennungen auf Ihrem Endgerät. Besucher werden nicht websiteübergreifend verfolgt. Um Seitenaufrufe zu Besuchen zusammenzufassen, wird aus IP-Adresse, Browser-Kennung (User-Agent) und einem regelmäßig wechselnden Zufallswert eine pseudonyme Kennung berechnet. Die IP-Adresse wird dafür nur kurzzeitig verarbeitet und nicht in den Statistikdaten gespeichert.",
-                "Erfasst werden: die aufgerufene Seite (einschließlich Kampagnenparametern in der URL, z. B. utm_source), die verweisende Website (Referrer), der Zeitpunkt des Aufrufs, allgemeine Angaben zu Ihrem Endgerät (Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Browsersprache) sowie Land bzw. Region, abgeleitet aus der IP-Adresse. Außerdem erfassen wir bestimmte Interaktionen auf der Website, etwa Klicks auf Buttons zur Terminbuchung oder auf Kontaktlinks, Start und Abschluss des KI-Checks sowie Sprachwechsel. Dabei werden keine Formulareingaben, Namen oder Kontaktdaten übermittelt. Die Daten werden ausschließlich in zusammengefasster (aggregierter) Form ausgewertet.",
-                "Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an der statistischen Analyse der Websitenutzung zur Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO).",
-                "Die Statistikdaten werden in der EU-Datenregion von Umami gespeichert und spätestens nach sechs Monaten gelöscht. Für Auslieferung (CDN), Sicherheit und Support kann Umami Daten auch außerhalb der EU verarbeiten.",
-                "Sie können der Verarbeitung widersprechen, indem Sie in Ihrem Browser die Einstellung „Do Not Track“ aktivieren; unsere Website beachtet diese. Außerdem können Sie das Skript mit einem Content-Blocker unterbinden.",
-                "Weitere Informationen zum Datenschutz bei Umami finden Sie unter:",
+                "Diese Website nutzt Umami, eine quelloffene Software zur Webanalyse. Wir betreiben Umami selbst auf einem eigenen Server unter stats.foorgun.ai; die Daten werden nicht an den Hersteller von Umami oder andere Analyseanbieter übermittelt. Damit können wir nachvollziehen, wie Besucher unsere Website nutzen (z. B. welche Seiten aufgerufen werden und über welche Wege Besucher zu uns finden), und Inhalte sowie Bedienbarkeit verbessern.",
+                "Umami verwendet keine Cookies und speichert keine Kennungen auf Ihrem Endgerät. Besucher werden nicht websiteübergreifend verfolgt. Um Seitenaufrufe zu Besuchen zusammenzufassen, wird aus IP-Adresse, Browser-Kennung (User-Agent) und einem regelmäßig wechselnden Zufallswert eine pseudonyme Kennung (Hash) berechnet. Die IP-Adresse wird dafür nur kurzzeitig verarbeitet und nicht gespeichert.",
+                "Erfasst werden: die aufgerufene Seite (einschließlich Kampagnenparametern in der URL, z. B. utm_source), die verweisende Website (Referrer), der Zeitpunkt des Aufrufs, allgemeine Angaben zu Ihrem Endgerät (Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Browsersprache) sowie Land bzw. Region, die auf unserem Server aus der IP-Adresse abgeleitet werden. Außerdem erfassen wir bestimmte Interaktionen auf der Website, etwa Klicks auf Buttons zur Terminbuchung oder auf Kontaktlinks, Start und Abschluss des KI-Checks sowie Sprachwechsel. Dabei werden keine Formulareingaben, Namen oder Kontaktdaten übermittelt. Sitzungsaufzeichnungen (Session Replay) und Heatmaps sind deaktiviert. Die Daten werden ausschließlich in zusammengefasster (aggregierter) Form ausgewertet.",
+                "Das Analyse-Skript wird direkt von unserem Server stats.foorgun.ai ausgeliefert; ein externes Content-Delivery-Network (CDN) wird nicht eingesetzt. Server und Datenbank befinden sich in einem Rechenzentrum in Frankfurt am Main (Deutschland). Hoster des Servers ist:",
               ],
-              link: { label: "https://umami.is/privacy", href: "https://umami.is/privacy" },
+              lines: ["Hostinger International Ltd.", "61 Lordou Vironos str., 6023 Larnaca, Zypern"],
+            },
+            {
+              paragraphs: [
+                "Hostinger verarbeitet die Daten in unserem Auftrag als Auftragsverarbeiter (Art. 28 DSGVO).",
+                "Für Einrichtung, Updates und Wartung des Servers nutzen wir den Dienst Coolify Cloud der coolLabs Technologies Bt. (Ungarn), die ebenfalls als Auftragsverarbeiter nach Art. 28 DSGVO für uns tätig ist. Dort werden keine Analysedaten gespeichert; der Dienst hat jedoch administrativen Zugriff auf den Server, sodass ein Zugriff auf die dort gespeicherten Daten nicht ausgeschlossen werden kann.",
+                "Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an der statistischen Analyse der Websitenutzung zur Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO). Da Umami keine Informationen auf Ihrem Endgerät speichert, ist eine Einwilligung nach dem Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz nicht erforderlich (§ 25 Abs. 2 TDDDG).",
+                "Die Daten werden in pseudonymisierter Form gespeichert; eine Zuordnung zu einzelnen Personen ist nicht vorgesehen. Sie werden gelöscht, sobald sie für die Auswertung der Website-Nutzung nicht mehr erforderlich sind.",
+                "Sie können der Verarbeitung widersprechen, indem Sie in Ihrem Browser die Einstellung „Do Not Track“ aktivieren; unsere Website beachtet diese. Außerdem können Sie das Skript mit einem Content-Blocker unterbinden.",
+                "Weitere Informationen zum Datenschutz bei Hostinger finden Sie unter:",
+              ],
+              link: { label: "https://www.hostinger.com/legal/privacy-policy", href: "https://www.hostinger.com/legal/privacy-policy" },
             },
           ],
         },
