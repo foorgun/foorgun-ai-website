@@ -312,7 +312,7 @@ export const translations: Record<Lang, Translations> = {
           ],
         },
         // RECHTLICH PRÜFEN (Abschnitt 6, EN): Umami selbst gehostet (Hostinger, Frankfurt) – vor Livegang gegenlesen.
-        // Offen: vollständige Anschrift Hostinger (aus dem AVV), Anbieterangabe Coolify Cloud, Speicherform/Löschung.
+        // Offen: vollständige Anschrift Hostinger (aus dem AVV), Anbieterangabe Coolify Cloud.
         {
           title: "6. Web Analytics with Umami",
           blocks: [
@@ -330,7 +330,7 @@ export const translations: Record<Lang, Translations> = {
                 "Hostinger processes the data on our behalf as a processor (Art. 28 GDPR).",
                 "We use the Coolify Cloud service to set up, update and maintain the server. No analytics data is stored there; however, the service has administrative access to the server, so access to the data stored on it cannot be ruled out.",
                 "Processing is based on our legitimate interest in the statistical analysis of how our website is used in order to improve it (Art. 6(1)(f) GDPR). As Umami does not store any information on your device, no consent is required under the German Telecommunications Digital Services Data Protection Act (§ 25(2) TDDDG).",
-                "The data is stored in aggregated, non-personal form and deleted once it is no longer needed for analysing website usage.",
+                "The data is stored in pseudonymised form and is not intended to be linked to individual persons. It is deleted once it is no longer needed for analysing website usage.",
                 "You can object to this processing by enabling the “Do Not Track” setting in your browser; our website respects it. You can also block the script with a content blocker.",
                 "Further information on data protection at Hostinger is available at:",
               ],
@@ -627,7 +627,7 @@ export const translations: Record<Lang, Translations> = {
           ],
         },
         // RECHTLICH PRÜFEN (Abschnitt 6, DE): Umami selbst gehostet (Hostinger, Frankfurt) – vor Livegang gegenlesen.
-        // Offen: vollständige Anschrift Hostinger (aus dem AVV), Anbieterangabe Coolify Cloud, Speicherform/Löschung.
+        // Offen: vollständige Anschrift Hostinger (aus dem AVV), Anbieterangabe Coolify Cloud.
         {
           title: "6. Webanalyse mit Umami",
           blocks: [
@@ -645,7 +645,7 @@ export const translations: Record<Lang, Translations> = {
                 "Hostinger verarbeitet die Daten in unserem Auftrag als Auftragsverarbeiter (Art. 28 DSGVO).",
                 "Für Einrichtung, Updates und Wartung des Servers nutzen wir den Dienst Coolify Cloud. Dort werden keine Analysedaten gespeichert; der Dienst hat jedoch administrativen Zugriff auf den Server, sodass ein Zugriff auf die dort gespeicherten Daten nicht ausgeschlossen werden kann.",
                 "Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an der statistischen Analyse der Websitenutzung zur Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO). Da Umami keine Informationen auf Ihrem Endgerät speichert, ist eine Einwilligung nach dem Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz nicht erforderlich (§ 25 Abs. 2 TDDDG).",
-                "Die Daten werden in aggregierter, nicht personenbezogener Form gespeichert und gelöscht, sobald sie für die Auswertung der Website-Nutzung nicht mehr erforderlich sind.",
+                "Die Daten werden in pseudonymisierter Form gespeichert; eine Zuordnung zu einzelnen Personen ist nicht vorgesehen. Sie werden gelöscht, sobald sie für die Auswertung der Website-Nutzung nicht mehr erforderlich sind.",
                 "Sie können der Verarbeitung widersprechen, indem Sie in Ihrem Browser die Einstellung „Do Not Track“ aktivieren; unsere Website beachtet diese. Außerdem können Sie das Skript mit einem Content-Blocker unterbinden.",
                 "Weitere Informationen zum Datenschutz bei Hostinger finden Sie unter:",
               ],
