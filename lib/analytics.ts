@@ -1,15 +1,14 @@
-// Web-Analytics mit Umami Cloud (cookielos, EU-Region).
-// Aktiv nur im Production-Build, wenn NEXT_PUBLIC_UMAMI_WEBSITE_ID gesetzt ist
-// und – falls auf Vercel – nur im Production-Deployment (nicht in Previews).
+// Web-Analytics mit selbst gehostetem Umami unter stats.foorgun.ai (cookielos).
+// Aktiv nur im Production-Build und – falls auf Vercel – nur im Production-Deployment (nicht in Previews).
 
-export const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? ""
-export const UMAMI_SCRIPT_URL = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || "https://cloud.umami.is/script.js"
+export const UMAMI_WEBSITE_ID = "8ce250d3-6b0e-4be2-815a-ee44689b391c"
+export const UMAMI_SCRIPT_URL = "https://stats.foorgun.ai/script.js"
 // Zusätzliche Absicherung: Umami zählt nur auf diesen Hostnamen (keine *.vercel.app, kein localhost).
 export const UMAMI_DOMAINS = "foorgun.ai,www.foorgun.ai"
 
 const vercelEnv = process.env.NEXT_PUBLIC_VERCEL_ENV
 export const ANALYTICS_ENABLED =
-  process.env.NODE_ENV === "production" && UMAMI_WEBSITE_ID !== "" && (!vercelEnv || vercelEnv === "production")
+  process.env.NODE_ENV === "production" && (!vercelEnv || vercelEnv === "production")
 
 /** Alle Events an einer Stelle, damit die Namen konsistent bleiben. */
 export type EventName =

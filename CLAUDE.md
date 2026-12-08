@@ -33,7 +33,7 @@ Next.js 14 (App Router), Vercel, DNS Cloudflare, Repo ~/foorgun.ai, Default-Bran
 - Seiten: Home, /automation, /software, /ki-coaching, /websites, /prozessmanagement, /forward-deployed-engineering, /power-automate, /blog, /impressum, /datenschutz.
 - Inhalte und Texte: components/site/views/*.tsx, gemeinsame Bausteine in components/site/blocks.tsx, Konfiguration (Cal, WhatsApp https://wa.me/4917622920442, E-Mail) in components/site/config.ts.
 - SEO: Meta/Canonical/hreflang über components/site/i18n.ts, OG-Images app/og-image/[lang], Structured Data components/site/JsonLd.tsx, app/sitemap.ts, app/robots.ts. Search Console eingerichtet, Sitemap eingereicht.
-- Analytics: Umami Cloud (cookielos), lib/analytics.ts. Neue Events im Typ EventName ergänzen. Vorhanden: cta_click, calendar_load, booking_completed, contact_click, check_start, check_complete, blog_to_service, language_switch.
+- Analytics: Umami selbst gehostet unter stats.foorgun.ai (cookielos), Skript-URL und Website-ID fest in lib/analytics.ts. Neue Events im Typ EventName ergänzen. Vorhanden: cta_click, calendar_load, booking_completed, contact_click, check_start, check_complete, blog_to_service, language_switch.
 - Cookie-Banner nur auf /check (für Cal.com).
 - Bilder liegen lokal in public/ (about, logos, testimonials, icons). Stockfotos der Use-Case-Karten in public/usecases (CC0, Quellen in CREDITS.txt).
 - Startseite: Reihenfolge Hero → Testimonials → typische Situationen → drei Bausteine als gestapelte Karten (components/site/ServiceStack.tsx) → Ablauf-Diagramm (Bpmn.tsx, mobil senkrecht) → echte Projekte.
