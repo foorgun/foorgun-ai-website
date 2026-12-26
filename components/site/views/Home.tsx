@@ -14,7 +14,8 @@ type Project = { tag: string; before: string; how: string; result: string; link?
 
 const T = {
   de: {
-    title: ["Weniger Bürokratie.", "Mehr Umsatz.", "Mehr Wachstum."],
+    title: ["Du willst KI in deinem Business nutzen,", "weißt aber nicht, wo du anfangen sollst?"],
+    lede: "Ich bin Furkan, dein technischer Partner für KI. Erst verstehe ich, wie du arbeitest. Dann baue ich das, was dir wirklich Zeit spart.",
     cta: "Lass uns dein Potenzial entdecken",
     cta2: "Entdecke, was sich verändern lässt",
     micro: "Kostenloses 15-Minuten-Gespräch · Unverbindlich · Persönlich",
@@ -110,7 +111,8 @@ const T = {
     ctaText: "In 15 Minuten gehen wir durch, wie du heute arbeitest. Du bekommst eine ehrliche Einschätzung, was sich lohnt – auch wenn das Ergebnis ist, dass du mich nicht brauchst. Du brauchst keine Vorbereitung und keine technischen Vorkenntnisse.",
   },
   en: {
-    title: ["Less busywork.", "More revenue.", "More room to grow."],
+    title: ["You want to use AI in your business,", "but don't know where to start?"],
+    lede: "I'm Furkan, your technical partner for AI. First I understand how you work. Then I build what actually saves you time.",
     cta: "Let's find your potential",
     cta2: "See what changes",
     micro: "Free 15-minute call · No commitment · Personal consultation",
@@ -218,12 +220,13 @@ export default function Home({ lang }: { lang: Lang }) {
         <div className="hf-band">
           <div className="wrap">
             <div className="hf-intro">
-              {/* Pro Satz eine Zeile – der Umbruch soll nicht vom Zufall abhängen. */}
+              {/* Frage in zwei Teilen, der zweite in Signalfarbe. */}
               <h1 className="hero-title">
                 {t.title.map((line, i) => (
                   <span key={line} className={i === t.title.length - 1 ? "hl" : undefined}>{line}</span>
                 ))}
               </h1>
+              <p className="hf-lede">{t.lede}</p>
               <div className="actions">
                 <a className="btn" href={CALL}>{t.cta}</a>
                 <a className="hero-link" href="#beispiele">{t.cta2}</a>

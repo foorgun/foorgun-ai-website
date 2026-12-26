@@ -621,10 +621,11 @@ body.v3-body { overflow-x: clip; }
 
 /* Einleitung: Headline, Subline, CTA, Vertrauenszeile */
 .v3 .hf-intro { max-width: 46rem; margin: 0 auto; text-align: center; }
-/* Die Headline trägt den Hero allein – entsprechend groß, ohne Subline.
-   Jeder Satz steht in einer eigenen Zeile (span), der letzte in Signalfarbe. */
-.v3 .hero-flow h1.hero-title { font-size: clamp(2.2rem, 6.4vw, 4.4rem); max-width: none; margin-inline: auto; line-height: 1.02; }
+/* Headline als Frage in zwei Teilen (span), der zweite in Signalfarbe.
+   Darunter eine kurze Subline. */
+.v3 .hero-flow h1.hero-title { font-size: clamp(2rem, 4.8vw, 3.4rem); max-width: none; margin-inline: auto; line-height: 1.08; text-wrap: balance; }
 .v3 .hero-flow h1.hero-title span { display: block; }
+.v3 .hero-flow .hf-lede { margin: 20px auto 0; max-width: 38rem; font-size: 1.12rem; line-height: 1.55; color: var(--on-dark-mid); text-wrap: pretty; }
 .v3 .hero-flow .hl { color: var(--hf-accent); }
 .v3 .hero-flow .actions { justify-content: center; margin-top: 34px; }
 .v3 .hero-flow .btn { background: var(--on-dark); border-color: var(--on-dark); color: var(--ink); }
@@ -730,7 +731,8 @@ body.v3-body { overflow-x: clip; }
   .v3 .hf-band .wrap { display: grid; grid-template-columns: 1.22fr .78fr; gap: 28px; align-items: center; }
   .v3 .hf-intro { max-width: none; margin: 0; text-align: left; }
   /* Obergrenze so gewählt, dass die längste Zeile die Textspalte gerade füllt */
-  .v3 .hero-flow h1.hero-title { font-size: clamp(2.6rem, 5.4vw, 4rem); margin-inline: 0; }
+  .v3 .hero-flow h1.hero-title { font-size: clamp(2.2rem, 3.6vw, 3.2rem); margin-inline: 0; }
+  .v3 .hero-flow .hf-lede { margin-inline: 0; }
   .v3 .hero-flow .actions { margin-top: 30px; gap: 20px; justify-content: flex-start; }
   /* etwas kompaktere Buttons, damit die langen deutschen Labels in eine Zeile passen */
   .v3 .hero-flow .actions .btn { padding: 12px 20px; font-size: .98rem; white-space: nowrap; }
@@ -757,7 +759,8 @@ body.v3-body { overflow-x: clip; }
   .v3 .hf-band { max-width: none; margin: 0; padding: 22px 0 28px; border-radius: 0; }
   .v3 .hf-band .wrap { display: flex; flex-direction: column; }
   .v3 .hf-intro { display: contents; }
-  .v3 .hero-flow h1.hero-title { order: 1; font-size: clamp(1.7rem, 8.6vw, 2.6rem); max-width: none; }
+  .v3 .hero-flow h1.hero-title { order: 1; font-size: clamp(1.5rem, 6.8vw, 2.2rem); max-width: none; }
+  .v3 .hero-flow .hf-lede { order: 1; margin-top: 10px; font-size: .92rem; line-height: 1.45; }
   /* margin-inline: auto würde das Schaubild im Flex-Container auf Inhaltsbreite
      schrumpfen lassen – es soll die volle Spaltenbreite behalten. */
   .v3 .hf { order: 2; width: 100%; margin: 16px 0 0; }
