@@ -2,7 +2,7 @@ import Image from "next/image"
 import Bpmn from "../Bpmn"
 import Check from "../Check"
 import ServiceStack from "../ServiceStack"
-import HeroFlow, { type HeroFlowCopy } from "../HeroFlow"
+import HeroStory from "../HeroStory"
 import Shell from "../Shell"
 import Story, { type Chapter } from "../Story"
 import Tools from "../Tools"
@@ -14,22 +14,11 @@ type Project = { tag: string; before: string; how: string; result: string; link?
 
 const T = {
   de: {
-    title: ["Du willst KI in deinem Business nutzen,", "weißt aber nicht, wo du anfangen sollst?"],
-    lede: "Ich bin Furkan, dein technischer Partner für KI. Erst verstehe ich, wie du arbeitest. Dann baue ich das, was dir wirklich Zeit spart.",
+    title: ["Mehr Geschäft.", "Weniger Bürokratie."],
+    lede: "KI übernimmt die Routine. Du gewinnst Zeit für Kunden und Wachstum.",
     cta: "Lass uns dein Potenzial entdecken",
-    cta2: "Entdecke, was sich verändern lässt",
-    micro: "Kostenloses 15-Minuten-Gespräch · Unverbindlich · Persönlich",
+    micro: "15 Minuten, kostenlos und unverbindlich",
     person: "Intelligent Automation Engineer",
-    // Hero-Visual: Schaltbild – dein Betrieb ohne und mit foorgun.ai.
-    flow: {
-      stateOff: "ohne foorgun.ai",
-      stateOn: "mit foorgun.ai",
-      toggle: "Beispiel umschalten – ohne oder mit foorgun.ai",
-      inputs: ["Anfragen", "Kundendaten", "Rechnungen"],
-      offOut: ["Copy-Paste", "Geht verloren", "Überstunden"],
-      onOut: ["Alles verbunden", "Mehr Aufträge", "Mehr Freiraum"],
-      a11y: "Ohne foorgun.ai landen Anfragen, Kundendaten und Rechnungen im Copy-Paste, gehen verloren und kosten Überstunden. Mit foorgun.ai sind deine Tools verbunden – alles läuft von allein an den richtigen Ort, für mehr Aufträge und mehr Freiraum.",
-    } as HeroFlowCopy,
     casesTitle: "Typische Situationen, in denen sich Automatisierung lohnt",
     casesLead: "Vier Beispiele aus dem Büroalltag – besonders für Agenturen und digitale Dienstleister. Jeweils mit Problem und Lösung, damit du siehst, wie das bei dir aussehen könnte.",
     problem: "Das Problem",
@@ -111,22 +100,11 @@ const T = {
     ctaText: "In 15 Minuten gehen wir durch, wie du heute arbeitest. Du bekommst eine ehrliche Einschätzung, was sich lohnt – auch wenn das Ergebnis ist, dass du mich nicht brauchst. Du brauchst keine Vorbereitung und keine technischen Vorkenntnisse.",
   },
   en: {
-    title: ["You want to use AI in your business,", "but don't know where to start?"],
-    lede: "I'm Furkan, your technical partner for AI. First I understand how you work. Then I build what actually saves you time.",
+    title: ["More business.", "Less busywork."],
+    lede: "AI takes over the routine. You get time back for clients and growth.",
     cta: "Let's find your potential",
-    cta2: "See what changes",
-    micro: "Free 15-minute call · No commitment · Personal consultation",
+    micro: "15 minutes, free and no strings attached",
     person: "Intelligent Automation Engineer",
-    // Hero visual: circuit board – your business without and with foorgun.ai.
-    flow: {
-      stateOff: "without foorgun.ai",
-      stateOn: "with foorgun.ai",
-      toggle: "Switch the example – without or with foorgun.ai",
-      inputs: ["Inquiries", "Client data", "Invoices"],
-      offOut: ["Copy-paste", "Slips through", "Late nights"],
-      onOut: ["All connected", "More orders", "Room to grow"],
-      a11y: "Without foorgun.ai, inquiries, client data and invoices end up in copy-paste, slip through the cracks and cost late nights. With foorgun.ai your tools are connected – everything flows to the right place on its own, for more orders and more room to grow.",
-    } as HeroFlowCopy,
     casesTitle: "Typical situations where automation pays off",
     casesLead: "Four examples from everyday office work – especially for agencies and digital service providers. Each with the problem and the solution, so you can see what it could look like for you.",
     problem: "The problem",
@@ -213,14 +191,14 @@ export default function Home({ lang }: { lang: Lang }) {
   const t = T[lang]
   return (
     <Shell lang={lang}>
-      {/* Hero: Ergebnis zuerst (Headline, CTA), darunter der Vergleich von
-          Routinebelastung und gewonnener Zeit. Dunkles Band aus den Dark-Tokens
+      {/* Hero: Ergebnis zuerst (Headline, CTA), daneben die Animation
+          vom Chaos über die KI zur Ordnung. Dunkles Band aus den Dark-Tokens
           der Seite, damit der Hero sich abhebt, ohne die Marke zu verlassen. */}
       <section className="hero hero-flow">
         <div className="hf-band">
           <div className="wrap">
             <div className="hf-intro">
-              {/* Frage in zwei Teilen, der zweite in Signalfarbe. */}
+              {/* Ergebnis in zwei kurzen Zeilen, die zweite in Signalfarbe. */}
               <h1 className="hero-title">
                 {t.title.map((line, i) => (
                   <span key={line} className={i === t.title.length - 1 ? "hl" : undefined}>{line}</span>
@@ -229,7 +207,6 @@ export default function Home({ lang }: { lang: Lang }) {
               <p className="hf-lede">{t.lede}</p>
               <div className="actions">
                 <a className="btn" href={CALL}>{t.cta}</a>
-                <a className="hero-link" href="#beispiele">{t.cta2}</a>
               </div>
               <p className="hero-micro">{t.micro}</p>
               <p className="hero-person">
@@ -237,7 +214,7 @@ export default function Home({ lang }: { lang: Lang }) {
                 <span><strong>Furkan Çetin</strong> · {t.person}</span>
               </p>
             </div>
-            <HeroFlow t={t.flow} />
+            <HeroStory lang={lang} />
           </div>
         </div>
       </section>
