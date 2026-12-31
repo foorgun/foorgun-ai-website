@@ -2,7 +2,7 @@
 
 ## Wer / was
 Furkan Çetin, Wirtschaftsinformatiker, selbstständig als **foorgun.ai** (AI & Automation). Remote, Sprachen: DE, EN, TR.
-Ziel der Seite: qualifizierte Buchungen des kostenlosen 15-Min-Gesprächs (Cal: https://cal.eu/foorgun/15min), alternativ WhatsApp/E-Mail (hello@foorgun.com). Erfolgskennzahl: gebuchte Erstgespräche, nicht Seitenaufrufe.
+Ziel der Seite: qualifizierte Buchungen des kostenlosen 15-Min-Gesprächs (Cal: https://cal.com/foorgun/15min), alternativ WhatsApp/E-Mail (hello@foorgun.com). Erfolgskennzahl: gebuchte Erstgespräche, nicht Seitenaufrufe.
 
 ## Positionierung (aktuell, Stand 29.11.2026)
 - Hero Startseite (seit 26.12.2026): Headline **"Mehr Geschäft. / Weniger Bürokratie."** (EN "More business. / Less busywork.", zweite Zeile orange), Subline "KI übernimmt die Routine. Du gewinnst Zeit für Kunden und Wachstum.". Zielt auf nichttechnische Geschäftsführer und Entscheider: Ergebnis verkaufen, nicht Methode, wenig Text. CTA "Lass uns dein Potenzial entdecken" ohne zweiten Link daneben, darunter kurze Microcopy und die Zeile mit Portrait. Rechts eine Canvas-Animation (components/site/HeroStory.tsx, Zeichnung und Texte in heroStoryCanvas.js): Offene Aufgaben stapeln sich farblos, das orange Quadrat aus dem Logo (die KI) fällt hinein und ordnet alles, danach Kacheln "Mehr Umsatz / Mehr Kunden / Mehr Zeit". Bewusst ohne Zahlen (`figures: false`), weil Beispielwerte unbelegt wären. 16-Sekunden-Loop, anhaltbar, Standbild bei reduzierter Bewegung. Im Hero wird geduzt.

@@ -6,7 +6,7 @@ import { track } from "@/lib/analytics"
 import { useConsent } from "@/lib/consent"
 import { useLang } from "@/lib/i18n"
 
-export const CAL_ORIGIN = "https://cal.eu"
+export const CAL_ORIGIN = "https://cal.com"
 export const CAL_LINK = "foorgun/15min"
 const CAL_URL = `${CAL_ORIGIN}/${CAL_LINK}`
 const NAMESPACE = "15min"
@@ -19,7 +19,7 @@ declare global {
   }
 }
 
-// Official Cal.com embed loader snippet (works for cal.eu — same open-source embed API).
+// Official Cal.com embed loader snippet.
 export function loadCalSnippet() {
   ;(function (C: any, A: string, L: string) {
     const p = function (a: any, ar: any) {
