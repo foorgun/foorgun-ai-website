@@ -564,7 +564,7 @@ body.v3-body { overflow-x: clip; }
 .v3 .legal-link { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .v3 .legal { padding: 48px 0 64px; } }
 
-/* Zertifikat-Karte (Power-Automate-Seite) */
+/* Zertifikat-Karte (CertCard: Power Automate und Power-Platform-Schulung) */
 .v3 .cert { display: inline-flex; flex-direction: column; gap: 6px; margin-top: 28px; padding: 22px 24px; max-width: 340px; background: var(--surface); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--signal); }
 .v3 .cert small { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .v3 .cert strong { font-size: 1.2rem; line-height: 1.25; }
@@ -572,6 +572,57 @@ body.v3-body { overflow-x: clip; }
 .v3 a.cert { color: inherit; text-decoration: none; transition: transform .15s; }
 .v3 a.cert:hover { transform: translate(-3px, -3px); }
 .v3 .cert-verify { margin-top: 6px; font-size: .9rem; font-weight: 600; color: var(--signal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.v3 .cert-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.v3 .cert-status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1.5px solid var(--ok); border-radius: 999px; font-size: .78rem; font-weight: 700; color: var(--ok); }
+.v3 .cert-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.v3 .cert-large { max-width: none; margin-top: 0; padding: 28px; gap: 10px; box-shadow: 8px 8px 0 var(--signal); }
+.v3 .cert-large strong { font-family: var(--display); font-size: 1.55rem; line-height: 1.15; letter-spacing: -.02em; }
+.v3 .cert-skills { display: grid; gap: 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .95rem; }
+.v3 .cert-skills-label { font-weight: 600; }
+.v3 .cert-skill { position: relative; padding-left: 24px; color: var(--muted); }
+.v3 .cert-skill::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+.v3 .hero-cert .wrap { display: grid; grid-template-columns: 1.7fr 1fr; gap: 56px; align-items: center; }
+.v3 .hero-cert h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+
+/* Schulungspakete */
+.v3 .courses-lead { margin-top: 12px; color: var(--muted); }
+.v3 .courses { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(6, auto); column-gap: 20px; margin-top: 44px; }
+/* Subgrid: Preise, Buttons und Listen stehen in allen Karten auf derselben Höhe. */
+.v3 .courses article { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 24px; padding: 32px 28px 28px; background: var(--surface); border-radius: 24px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -20px rgba(12, 12, 12, .25); }
+.v3 .course-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; font-size: .9rem; font-weight: 600; color: var(--signal); }
+.v3 .course-badge { padding: 4px 12px; border-radius: 999px; background: var(--signal); color: #fff; font-size: .8rem; white-space: nowrap; }
+.v3 .courses h3 { margin-bottom: 10px; font-size: 1.4rem; line-height: 1.15; }
+.v3 .courses p, .v3 .courses li { font-size: .97rem; color: var(--muted); }
+.v3 .courses .course-price { align-self: end; }
+.v3 .course-price strong { display: block; font-family: var(--display); font-size: clamp(2.4rem, 3.6vw, 3rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; color: var(--ink); }
+.v3 .course-price span { display: block; margin-top: 8px; font-size: .9rem; }
+.v3 .courses .btn { width: 100%; padding-inline: 12px; justify-content: center; text-align: center; }
+.v3 .courses ul { list-style: none; display: grid; gap: 12px; }
+.v3 .courses li { position: relative; padding-left: 28px; color: var(--ink); }
+.v3 .courses li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--signal); }
+.v3 .courses .course-extra { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: rgba(245, 243, 238, .08); font-size: .9rem; }
+.v3 .course-extra strong { white-space: nowrap; }
+.v3 .courses .course-result { padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink); }
+.v3 .course-result span { display: block; margin-bottom: 4px; font-size: .88rem; color: var(--muted); }
+.v3 .courses .featured { background: var(--dark); box-shadow: 0 24px 48px -24px rgba(12, 12, 12, .6); }
+.v3 .featured h3, .v3 .featured .course-price strong, .v3 .courses .featured li, .v3 .courses .featured .course-result, .v3 .courses .featured .course-extra { color: var(--on-dark); }
+.v3 .courses .featured p, .v3 .courses .featured .course-result span { color: var(--on-dark-mid); }
+.v3 .courses .featured .course-meta > span:first-child, .v3 .courses .featured li::before { color: #E8622C; }
+.v3 .courses .featured .course-result { border-top-color: #2c2c2c; }
+.v3 .featured .btn { background: var(--signal); border-color: var(--signal); color: #fff; }
+.v3 .featured .btn:hover { background: var(--on-dark); border-color: var(--on-dark); color: var(--ink); }
+.v3 .courses-note { margin-top: 28px; color: var(--muted); text-align: center; }
+.v3 .training-photo { margin-top: 32px; }
+.v3 .training-photo img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.v3 .training-photo figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.v3 .trademark { margin-top: 32px; font-size: .82rem; color: var(--muted); }
+.v3 .topic-link { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--signal); text-underline-offset: 3px; }
+@media (max-width: 960px) {
+  .v3 .hero-cert .wrap, .v3 .courses { grid-template-columns: 1fr; }
+  .v3 .hero-cert .wrap { gap: 40px; }
+  .v3 .courses { grid-template-rows: none; row-gap: 20px; }
+  .v3 .courses article { grid-row: auto; grid-template-rows: none; }
+}
 
 
 /* ------------------------------------------------------------------------

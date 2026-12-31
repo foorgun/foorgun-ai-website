@@ -14,6 +14,7 @@ const PLACES: [string, string][] = [
   [".post-cta", "blog_cta"],
   [".post", "blog"],
   [".cta", "closing"],
+  [".courses", "packages"],
   [".about", "about"],
   [".check", "check"],
   [".legal", "legal"],
@@ -31,7 +32,7 @@ const CHANNELS: [(h: string) => boolean, string][] = [
 ]
 
 const ARTICLE = /^(\/de)?\/blog\/[^/]+\/?$/
-const SERVICE = /^(\/de)?\/(automation|software|ki-coaching|websites|power-automate|prozessmanagement|forward-deployed-engineering)\/?$/
+const SERVICE = /^(\/de)?\/(automation|software|ki-coaching|websites|power-automate|power-platform-schulung|prozessmanagement|forward-deployed-engineering)\/?$/
 
 export default function ClickTracking() {
   useEffect(() => {

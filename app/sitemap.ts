@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { allPosts, postPath, translationOf } from "@/components/site/blog";
 
 const base = "https://foorgun.ai";
-const pages = ["/", "/websites", "/automation", "/software", "/ki-coaching", "/prozessmanagement", "/forward-deployed-engineering", "/power-automate", "/blog"];
+const pages = ["/", "/websites", "/automation", "/software", "/ki-coaching", "/prozessmanagement", "/forward-deployed-engineering", "/power-automate", "/power-platform-schulung", "/blog"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const localized = pages.flatMap((p) => {
