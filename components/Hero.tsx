@@ -75,7 +75,7 @@ export default function Hero() {
               {/* CTA Buttons */}
               <div className="order-4 flex flex-wrap items-center gap-4">
                 <a
-                  href="https://cal.eu/foorgun/15min"
+                  href="https://cal.com/foorgun/15min"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-accent text-white font-mono text-sm font-medium px-7 py-4 rounded-full hover:opacity-90 transition-opacity duration-150"

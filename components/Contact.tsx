@@ -16,7 +16,7 @@ export default function Contact() {
         <p className="text-white-mid leading-relaxed mb-12 font-light text-lg">{t.contact.description}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            href="https://cal.eu/foorgun/15min"
+            href="https://cal.com/foorgun/15min"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-accent text-white font-mono text-sm font-medium px-8 py-4 rounded-full hover:opacity-90 transition-opacity duration-150"

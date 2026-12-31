@@ -6,7 +6,7 @@ import { CALL } from "./config"
 import type { Lang } from "./i18n"
 
 // Fängt Klicks auf alle Buchungslinks (CALL) ab und öffnet den Kalender
-// in einem Fenster auf derselben Seite statt auf cal.eu.
+// in einem Fenster auf derselben Seite statt auf cal.com.
 const T = {
   de: { title: "Kostenloses Gespräch buchen", sub: "15 Minuten, unverbindlich, per Video.", load: "Kalender laden", close: "Schließen" },
   en: { title: "Book a free call", sub: "15 minutes, no obligation, via video.", load: "Load calendar", close: "Close" },
