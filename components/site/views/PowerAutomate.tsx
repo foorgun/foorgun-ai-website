@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Shell from "../Shell"
+import CertCard from "../CertCard"
 import ClusterArticles from "../ClusterArticles"
 import JsonLd, { serviceSchema } from "../JsonLd"
 import { CALL } from "../config"
@@ -7,7 +8,6 @@ import { UI, type Lang } from "../i18n"
 import { Cta, Facts, Faq, Hl, Package, PageHero, Proof, Section, Steps } from "../blocks"
 
 export const PA_PATH = "/power-automate"
-export const PA_CERT_URL = "https://learn.microsoft.com/en-us/users/furkan-9794/credentials/fdc2579963da7e6a"
 
 export const PA_META = {
   de: { title: "Power Automate Beratung & Entwicklung – foorgun.ai", description: "Power Automate Dienstleister für Unternehmen mit Microsoft 365: Beratung, Entwicklung von Cloud- und Desktop-Flows und Lösungen auf der Power Platform. Festpreis nach kostenlosem Erstgespräch." },
@@ -35,10 +35,9 @@ const T = {
       ["Beratung", "Welche Abläufe lohnen sich, was deckt deine Lizenz ab, wo reicht ein Cloud-Flow und wo braucht es mehr? Du bekommst eine klare Einschätzung, bevor Geld fließt."],
       ["Entwicklung", "Ich baue die Flows, teste sie mit echten Fällen und übergebe sie dokumentiert. Mit Fehlerbehandlung, damit du merkst, wenn etwas hakt."],
       ["Bestehende Flows", "Flows, die jemand gebaut hat und die niemand mehr versteht: Ich räume auf, mache sie stabil und dokumentiere sie."],
-      ["Schulung", <>Dein Team soll selbst bauen? Im <Link href="/de/ki-coaching">Coaching</Link> zeige ich es an euren eigenen Abläufen.</>],
+      ["Schulung", <>Dein Team soll selbst bauen? In der <Link href="/de/power-platform-schulung">Power-Automate-Schulung</Link> zeige ich es an euren eigenen Abläufen.</>],
     ] as [string, React.ReactNode][],
     whyTitle: "Zertifiziert und aus der Praxis",
-    certKicker: "Microsoft Certified", certName: "Power Platform Functional Consultant Associate", certNote: "Zertifiziert seit Januar 2025", certVerify: "Bei Microsoft verifizieren",
     why: [
       ["Erfahrung", "Fast zwei Jahre habe ich als Intelligent Automation Engineer in der Beratung Lösungen auf der Microsoft Power Platform entworfen und entwickelt: Power Automate, Power Apps und Copilot Studio."],
       ["KI im Ablauf", "KI-Schritte, APIs und Datenverarbeitung gehören dazu – dort, wo sie im Ablauf wirklich etwas übernehmen."],
@@ -84,10 +83,9 @@ const T = {
       ["Consulting", "Which processes are worth it, what does your licence cover, where is a cloud flow enough and where do you need more? You get a clear assessment before any money is spent."],
       ["Development", "I build the flows, test them with real cases and hand them over documented. With error handling, so you notice when something gets stuck."],
       ["Existing flows", "Flows someone built and nobody understands any more: I clean them up, make them stable and document them."],
-      ["Training", <>Should your team build flows themselves? In <Link href="/ki-coaching">coaching</Link> I teach it on your own processes.</>],
+      ["Training", <>Should your team build flows themselves? In the <Link href="/power-platform-schulung">Power Automate training</Link> I teach it on your own processes.</>],
     ] as [string, React.ReactNode][],
     whyTitle: "Certified and hands-on",
-    certKicker: "Microsoft Certified", certName: "Power Platform Functional Consultant Associate", certNote: "Certified since January 2025", certVerify: "Verify with Microsoft",
     why: [
       ["Experience", "For almost two years I designed and developed solutions on the Microsoft Power Platform as an Intelligent Automation Engineer in consulting: Power Automate, Power Apps and Copilot Studio."],
       ["AI in the process", "AI steps, APIs and data processing are part of it – where they actually take work over in the process."],
@@ -131,12 +129,7 @@ export default function PowerAutomate({ lang }: { lang: Lang }) {
         <div className="wrap split">
           <div>
             <h2>{t.whyTitle}</h2>
-            <a className="cert" href={PA_CERT_URL} target="_blank" rel="noopener noreferrer">
-              <small>{t.certKicker}</small>
-              <strong>{t.certName}</strong>
-              <span className="cert-note">{t.certNote}</span>
-              <span className="cert-verify">{t.certVerify} ↗</span>
-            </a>
+            <CertCard lang={lang} />
           </div>
           <Facts rows={t.why} />
         </div>

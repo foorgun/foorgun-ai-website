@@ -71,7 +71,7 @@ const T = {
           tab: "Erfahrung",
           title: <>Erst verstehen,<br /><span className="hl">dann bauen.</span></>,
           body: <><p>Seit 2022 baue ich Automationen und Software für Unternehmen – in Beratung und Digitalisierungsprojekten. Ich schaue mir zuerst an, wie ein Betrieb wirklich arbeitet, und baue dann die Lösung dazu.</p><p>Und ich zeige Teams, wie sie es selbst nutzen. Hier bei einem Workshop zu Power Automate.</p></>,
-          photo: { src: "/about/hintergrund.jpg", width: 896, height: 1195, alt: "Furkan Çetin präsentiert einen Power-Automate-Workflow vor einer Leinwand" },
+          photo: { src: "/about/workshop-power-automate-hoch.jpg", width: 630, height: 840, alt: "Furkan Çetin präsentiert einen Power-Automate-Workflow vor einer Leinwand" },
           caption: "Workshop zu Power Automate",
         },
         {
@@ -157,7 +157,7 @@ const T = {
           tab: "Experience",
           title: <>Understand first,<br /><span className="hl">then build.</span></>,
           body: <><p>Since 2022 I&apos;ve been building automations and software for businesses – in consulting and digitalisation projects. I first look at how a business really works, then build the solution to fit.</p><p>And I show teams how to use it themselves. Here at a workshop on Power Automate.</p></>,
-          photo: { src: "/about/hintergrund.jpg", width: 896, height: 1195, alt: "Furkan Çetin presenting a Power Automate workflow in front of a projection screen" },
+          photo: { src: "/about/workshop-power-automate-hoch.jpg", width: 630, height: 840, alt: "Furkan Çetin presenting a Power Automate workflow in front of a projection screen" },
           caption: "Workshop on Power Automate",
         },
         {

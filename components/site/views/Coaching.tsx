@@ -1,8 +1,9 @@
+import Link from "next/link"
 import Shell from "../Shell"
 import JsonLd, { serviceSchema } from "../JsonLd"
 import ClusterArticles from "../ClusterArticles"
 import { CALL } from "../config"
-import { UI, type Lang } from "../i18n"
+import { href, UI, type Lang } from "../i18n"
 import { Cta, Faq, Hl, PageHero, Proof, Quotes, Section } from "../blocks"
 
 const SVC = {"de": ["KI-Coaching und Schulungen", "KI-Kickstart, Team-Schulungen und Begleitung: Microsoft Power Platform und Copilot, Claude Code und Codex, Prozessmanagement."], "en": ["AI coaching and training", "AI kickstart, team training and ongoing support: Microsoft Power Platform and Copilot, Claude Code and Codex, process management."]} as const
@@ -14,7 +15,7 @@ const T = {
     a1: "Kickstart anfragen", a2: "Formate ansehen",
     painTitle: "Das höre ich oft",
     pains: ["Wir haben ChatGPT, aber jeder nutzt es anders – oder gar nicht.", "Ich weiß, dass da mehr geht, aber mir fehlt die Zeit, mich reinzufuchsen.", "Wir wissen nicht, was wir mit Kundendaten eigentlich dürfen."],
-    topicsTitle: "Themen, die ich mit dir angehe",
+    topicsTitle: "Themen, die ich mit dir angehe", msLink: "Zur Power-Automate-Schulung",
     topics: [
       { title: "Microsoft", text: "Abläufe automatisieren und kleine Apps bauen – in den Tools, die du schon hast.", items: ["Power Automate", "Power Apps", "Copilot"] },
       { title: "Interne Apps und Websites bauen", text: "Mit KI selbst Software bauen, ohne Entwickler-Team.", items: ["Claude Code und Codex richtig einsetzen", "Erste eigene Projekte"] },
@@ -39,7 +40,7 @@ const T = {
     a1: "Request a kickstart", a2: "See formats",
     painTitle: "What I hear a lot",
     pains: ["We have ChatGPT, but everyone uses it differently – or not at all.", "I know there's more to get out of it, but I don't have the time to dig in.", "We don't really know what we're allowed to do with client data."],
-    topicsTitle: "Topics we can work on",
+    topicsTitle: "Topics we can work on", msLink: "See Power Automate training",
     topics: [
       { title: "Microsoft", text: "Automate processes and build small apps – in the tools you already have.", items: ["Power Automate", "Power Apps", "Copilot"] },
       { title: "Building internal apps and websites", text: "Build software yourself with AI, without a developer team.", items: ["Using Claude Code and Codex properly", "Your first own projects"] },
@@ -70,11 +71,12 @@ export default function Coaching({ lang }: { lang: Lang }) {
       <Section id="themen">
         <h2>{t.topicsTitle}</h2>
         <div className="topics">
-          {t.topics.map((tp) => (
+          {t.topics.map((tp, i) => (
             <article key={tp.title}>
               <h3>{tp.title}</h3>
               <p>{tp.text}</p>
               <ul>{tp.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              {i === 0 && <Link className="topic-link" href={href(lang, "/power-platform-schulung")}>{t.msLink} →</Link>}
             </article>
           ))}
         </div>

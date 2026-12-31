@@ -45,7 +45,7 @@ export function orgSchema(lang: Lang) {
           url: "https://learn.microsoft.com/en-us/users/furkan-9794/credentials/fdc2579963da7e6a",
           recognizedBy: { "@type": "Organization", name: "Microsoft" },
         },
-        knowsAbout: ["Automation", "APIs", "Cloud infrastructure", "n8n", "Business Process Management", "BPMN", "Forward Deployed Engineering", "Claude", "Power Automate"],
+        knowsAbout: ["Automation", "APIs", "Cloud infrastructure", "n8n", "Business Process Management", "BPMN", "Forward Deployed Engineering", "Claude", "Power Automate", "Power Apps", "Microsoft Power Platform", "Copilot Studio"],
         url: `${BASE}${href(lang, "/")}`,
       },
     ],
@@ -53,7 +53,7 @@ export function orgSchema(lang: Lang) {
 }
 
 /** Leistung (für Pillar-/Leistungsseiten). */
-export function serviceSchema(lang: Lang, path: string, name: string, description: string) {
+export function serviceSchema(lang: Lang, path: string, name: string, description: string, offers?: { name: string; description: string; price: number }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -62,5 +62,14 @@ export function serviceSchema(lang: Lang, path: string, name: string, descriptio
     url: `${BASE}${href(lang, path)}`,
     provider: { "@id": `${BASE}/#org` },
     inLanguage: lang,
+    ...(offers && {
+      areaServed: ["DE", "AT", "CH"],
+      offers: offers.map((o) => ({
+        "@type": "Offer",
+        price: o.price,
+        priceCurrency: "EUR",
+        itemOffered: { "@type": "Service", name: o.name, description: o.description },
+      })),
+    }),
   }
 }
